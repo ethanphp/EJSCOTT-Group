@@ -13,7 +13,7 @@ export const inputClass =
 const steps = [
   "What are you after?",
   "What's your business called?",
-  "Where should I send your design?",
+  "How should we reply?",
 ];
 
 export default function ContactForm({
@@ -160,7 +160,7 @@ export default function ContactForm({
         <p className="mt-3 text-ink/70">
           {REPLY_PROMISE} Want a quicker chat?{" "}
           <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold text-blue hover:underline">
-            Message me on WhatsApp
+            Message us on WhatsApp
           </a>
           .
         </p>
@@ -303,7 +303,7 @@ export default function ContactForm({
           {showReferral || form.referredBy ? (
             <div className="mt-6 flex flex-col gap-2">
               <label htmlFor="referredBy" className="text-sm font-semibold">
-                Who recommended me? <span className="font-normal text-ink/60">(optional)</span>
+                Who recommended us? <span className="font-normal text-ink/60">(optional)</span>
               </label>
               <input
                 id="referredBy"
@@ -312,7 +312,7 @@ export default function ContactForm({
                 onChange={handleChange}
                 type="text"
                 autoFocus
-                placeholder="Their name, so I can thank them"
+                placeholder="Their name, so we can thank them"
                 className={inputClass}
               />
             </div>
@@ -322,7 +322,7 @@ export default function ContactForm({
               onClick={() => setShowReferral(true)}
               className="mt-4 text-sm font-semibold text-ink/70 underline decoration-2 underline-offset-4 hover:text-ink"
             >
-              Did someone recommend me?
+              Did someone recommend us?
             </button>
           )}
         </>
@@ -348,22 +348,22 @@ export default function ContactForm({
           disabled={status === "sending"}
           className="sticker-sm mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue px-7 py-4 text-base font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none disabled:opacity-60"
         >
-          {isLastStep ? (status === "sending" ? "Sending..." : "Get my free design") : "Next"}
+          {isLastStep ? (status === "sending" ? "Sending..." : "Send") : "Next"}
           <ArrowRight weight="bold" />
         </button>
       )}
 
       {status === "error" ? (
         <p role="alert" className="mt-4 rounded-xl border-2 border-ink bg-[#ffe1dc] px-4 py-3 text-center text-sm font-medium">
-          {errorMessage} You can also call or WhatsApp me on {PHONE_DISPLAY}.
+          {errorMessage} You can also call or WhatsApp us on {PHONE_DISPLAY}.
         </p>
       ) : (
         <p className="mt-6 text-center text-sm text-ink/60">
-          {REPLY_PROMISE} No obligation, no payment until you&apos;re happy.
+          {REPLY_PROMISE} No obligation.
         </p>
       )}
       <p className="mt-3 text-center text-xs text-ink/60">
-        I only use your details to reply to you.{" "}
+        We only use your details to reply to you.{" "}
         <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
       </p>
     </form>

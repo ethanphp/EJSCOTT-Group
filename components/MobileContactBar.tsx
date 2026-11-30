@@ -23,7 +23,7 @@ export default function MobileContactBar({ ctaHref = "#contact" }: { ctaHref?: s
         href={ctaHref}
         className="sticker-sm inline-flex items-center justify-center gap-1.5 rounded-full bg-blue py-3 text-sm font-semibold text-white active:translate-y-0.5 active:shadow-none"
       >
-        Free design <ArrowRight weight="bold" />
+        Get a quote <ArrowRight weight="bold" />
       </a>
     </div>
   );

@@ -19,7 +19,7 @@ export default async function AccountLoginPage({
           See and pay your invoices.
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink/70">
-          Pop in your email and I&apos;ll send you a link straight to your invoices. No password to
+          Pop in your email and we&apos;ll send you a link straight to your invoices. No password to
           remember.
         </p>
         <Card className="mt-8">

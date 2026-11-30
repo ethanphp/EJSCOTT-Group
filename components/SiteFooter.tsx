@@ -2,14 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { industries } from "@/lib/industries";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP, company, referral } from "@/lib/site";
+import { services } from "@/lib/services";
+
+const companyLinks = [
+  { href: "/work", label: "Our work" },
+  { href: "/how-we-work", label: "How we work" },
+  { href: "/switch", label: "Switch to us" },
+  { href: "/refer", label: "Refer a business" },
+  { href: "/account", label: "Client log in" },
+  { href: "/privacy", label: "Privacy" },
+];
 import { shortName, towns } from "@/lib/towns";
 
 export default function SiteFooter() {
   return (
     <footer className="border-t-[2.5px] border-ink bg-ink text-cream">
       <div className="mx-auto max-w-[1400px] px-5 pt-16 pb-28 md:px-10 md:pb-16">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr_1.4fr]">
-          <div>
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="md:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex" aria-label="EJSCOTT Group home">
               <Image
                 src="/logo-dark.svg"
@@ -20,8 +30,8 @@ export default function SiteFooter() {
               />
             </Link>
             <p className="mt-5 max-w-[40ch] text-sm leading-relaxed text-cream/60">
-              Websites, booking systems, apps and custom software, built and
-              managed by Ethan for business owners across Hertfordshire and beyond.
+              Websites, booking, online shops and custom builds, designed in
+              Stevenage for businesses across Hertfordshire and the UK.
             </p>
             <p className="mt-5 text-sm">
               <a href={PHONE_TEL} className="font-semibold text-cream hover:text-green">
@@ -38,16 +48,44 @@ export default function SiteFooter() {
               </a>
             </p>
             <p className="mt-5 text-sm">
-              <Link href="/work" className="font-semibold text-cream hover:text-green">
-                See our work →
-              </Link>
-            </p>
-            <p className="mt-3 text-sm">
               <Link href="/refer" className="font-semibold text-green hover:underline">
                 Refer a business, get {referral.clientReward} →
               </Link>
             </p>
           </div>
+
+          <nav aria-label="Services">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-green">
+              <Link href="/services" className="hover:underline">Services</Link>
+            </p>
+            <ul className="mt-4 grid gap-y-2 text-sm text-cream/70">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="hover:text-cream">
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Company">
+            <p className="font-display text-sm font-semibold uppercase tracking-widest text-green">
+              Company
+            </p>
+            <ul className="mt-4 grid gap-y-2 text-sm text-cream/70">
+              {companyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-cream">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-12 grid gap-12 border-t border-cream/15 pt-12 lg:grid-cols-[2fr_1.4fr]">
 
           <nav aria-label="Areas">
             <p className="font-display text-sm font-semibold uppercase tracking-widest text-green">
@@ -66,7 +104,7 @@ export default function SiteFooter() {
 
           <nav aria-label="Industries">
             <p className="font-display text-sm font-semibold uppercase tracking-widest text-green">
-              <Link href="/websites-for" className="hover:underline">Who I build for</Link>
+              <Link href="/websites-for" className="hover:underline">Who we build for</Link>
             </p>
             <ul className="mt-4 grid gap-y-2 text-sm text-cream/70">
               {industries.map((i) => (

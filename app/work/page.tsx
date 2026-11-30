@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import StickerBadge from "@/components/StickerBadge";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
@@ -15,7 +14,7 @@ import { caseStudies } from "@/lib/work";
 
 const title = "Our Work";
 const description =
-  "Websites, ticketing and booking systems EJSCOTT Group has designed, built and looks after for real businesses. See the projects and the thinking behind them.";
+  "Websites, ticketing and booking systems that EJSCOTT Group designed, built and still looks after for real businesses, with the thinking behind each one.";
 
 export const metadata: Metadata = {
   title,
@@ -48,16 +47,9 @@ export default function WorkHub() {
             { name: "Home", href: "/" },
             { name: "Our work", href: "/work" },
           ]}
-          title={
-            <>
-              Real sites for{" "}
-              <StickerBadge color="green" rotate={-2}>
-                real businesses.
-              </StickerBadge>
-            </>
-          }
-          lead="Every project here is live, looked after by us, and built around how that business actually works. Have a look around, then picture yours."
-          checks={["Real projects, real screenshots", "Designed around each business", "Looked after once it's live"]}
+          title="Real sites for real businesses."
+          lead="Every project on this page is a real business with a live website. Have a look at what each one needed and how we built around it."
+          checks={["Real projects", "Designed for each business", "Looked after once live"]}
           secondary={{ href: "#projects", label: "See the projects" }}
         />
 
@@ -109,7 +101,6 @@ export default function WorkHub() {
 
         <ContactSection
           heading="Want to be next?"
-          intro="Tell me a bit about your business. I'll get back to you with a clear price and a free homepage design to look at. No payment until you're happy."
           source="/work"
         />
       </main>

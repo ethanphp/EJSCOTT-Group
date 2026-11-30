@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import StickerBadge from "@/components/StickerBadge";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
 import PageHero from "@/components/PageHero";
-import Pricing from "@/components/Pricing";
+import PriceTeaser from "@/components/PriceTeaser";
 import ContactSection from "@/components/ContactSection";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
@@ -14,7 +13,7 @@ import { PHONE_DISPLAY, SITE_URL, businessJsonLd, ogImage } from "@/lib/site";
 import { districts, shortName, towns } from "@/lib/towns";
 
 const title = "Web Design in Hertfordshire";
-const description = `Web design across Hertfordshire, from Hitchin and Stevenage to St Albans and Watford. Websites from £39/month, with a free homepage design first. Call ${PHONE_DISPLAY}.`;
+const description = `Web design across Hertfordshire, from Hitchin and Stevenage to St Albans and Watford, with websites from £39 a month. Call Ethan on ${PHONE_DISPLAY}.`;
 
 export const metadata: Metadata = {
   title,
@@ -50,15 +49,8 @@ export default function WebDesignHub() {
             { name: "Home", href: "/" },
             { name: "Hertfordshire", href: "/web-design" },
           ]}
-          title={
-            <>
-              Web design across{" "}
-              <StickerBadge color="green" rotate={-2}>
-                Hertfordshire
-              </StickerBadge>
-            </>
-          }
-          lead="I grew up in Hitchin and live in Stevenage, and I build websites, booking systems and apps for businesses right across the county. Find your town below, or just get in touch. Wherever you are, you deal with me directly."
+          title="Web design across Hertfordshire"
+          lead="Ethan builds websites, booking systems and apps for businesses all over Hertfordshire, and he's still the one who answers when you ring a year later."
         />
 
         <section className="border-b-[2.5px] border-ink px-5 py-24 md:px-10 md:py-32">
@@ -101,15 +93,14 @@ export default function WebDesignHub() {
             </div>
 
             <p className="mt-12 max-w-[60ch] text-lg leading-relaxed text-ink/70">
-              Don&apos;t see your town? I work with businesses all over
-              Hertfordshire and the rest of the UK. Most of the work happens by
-              phone, video call and WhatsApp, so where you are doesn&apos;t
-              matter.
+              Don&apos;t see your town? We work with businesses all over
+              Hertfordshire and the rest of the UK, and most of it happens by
+              phone, video call and WhatsApp anyway.
             </p>
           </div>
         </section>
 
-        <Pricing />
+        <PriceTeaser />
 
         <ContactSection source="/web-design" />
       </main>

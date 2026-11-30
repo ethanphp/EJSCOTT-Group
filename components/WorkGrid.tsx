@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { testimonials, work } from "@/lib/site";
+import { GOOGLE_REVIEWS_URL, testimonials, work } from "@/lib/site";
 
 export default function WorkGrid({
-  heading = "Recent builds for real businesses.",
-  intro = "Helping business owners look professional and win more customers, both locally and beyond.",
+  heading = "Some of our recent work.",
+  intro,
   items = work,
   showAllLink = true,
 }: {
@@ -24,7 +24,7 @@ export default function WorkGrid({
           <h2 className="mt-4 max-w-[26ch] font-display text-4xl font-semibold tracking-tighter md:text-5xl">
             {heading}
           </h2>
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-cream/70">{intro}</p>
+          {intro && <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-cream/70">{intro}</p>}
         </Reveal>
 
         <div className="mt-16 grid gap-8 md:grid-cols-2">
@@ -87,11 +87,30 @@ export default function WorkGrid({
                   </blockquote>
                   <figcaption className="mt-5 text-sm text-cream/60">
                     <span className="font-semibold text-cream">{t.name}</span>, {t.business}
+                    {t.caseStudy && (
+                      <>
+                        {" · "}
+                        <Link href={`/work/${t.caseStudy}`} className="font-semibold text-green hover:underline">
+                          Read the case study
+                        </Link>
+                      </>
+                    )}
                   </figcaption>
                 </figure>
               </Reveal>
             ))}
           </div>
+        )}
+
+        {GOOGLE_REVIEWS_URL && (
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-10 inline-block font-semibold text-green underline decoration-2 underline-offset-4 hover:text-cream"
+          >
+            Read our reviews on Google →
+          </a>
         )}
       </div>
     </section>

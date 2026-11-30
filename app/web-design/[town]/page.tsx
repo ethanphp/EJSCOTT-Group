@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
-import StickerBadge from "@/components/StickerBadge";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
 import PageHero, { LinkChips } from "@/components/PageHero";
 import WorkGrid from "@/components/WorkGrid";
-import Pricing from "@/components/Pricing";
+import PriceTeaser from "@/components/PriceTeaser";
 import FaqList, { faqJsonLd } from "@/components/FaqList";
 import ContactSection from "@/components/ContactSection";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!town) return {};
 
   const title = `Web Design in ${town.name}, Hertfordshire`;
-  const description = `Web design in ${town.name} from £39/month. ${town.hook} Free homepage design before you pay. Call ${PHONE_DISPLAY}.`;
+  const description = `${town.hook} Websites start at £39 a month; call Ethan on ${PHONE_DISPLAY}.`;
   const url = `/web-design/${town.slug}`;
 
   return {
@@ -92,14 +91,7 @@ export default async function TownPage({ params }: Props) {
             { name: "Hertfordshire", href: "/web-design" },
             { name, href: `/web-design/${town.slug}` },
           ]}
-          title={
-            <>
-              Web design in{" "}
-              <StickerBadge color="green" rotate={-2}>
-                {name}
-              </StickerBadge>
-            </>
-          }
+          title={`Web design in ${name}`}
           lead={town.lead}
         />
 
@@ -137,15 +129,13 @@ export default async function TownPage({ params }: Props) {
                       Who you&apos;ll work with
                     </span>
                     <p className="mt-6 font-display text-2xl leading-snug tracking-tight">
-                      I&apos;m Ethan. I grew up in Hitchin, live in Stevenage, and
-                      build websites for businesses right across Hertfordshire.
-                      Work with me from {name} and you deal with me directly,
-                      from the first chat to every change afterwards.
+                      You&apos;ll deal with Ethan from the first phone call to
+                      the small change you ask for two years later.
                     </p>
                   </>
                 )}
                 <p className="mt-6 text-ink/60">
-                  Call or WhatsApp me on{" "}
+                  Call or WhatsApp{" "}
                   <a href={PHONE_TEL} className="font-semibold text-ink underline decoration-2 underline-offset-4">
                     {PHONE_DISPLAY}
                   </a>
@@ -164,9 +154,9 @@ export default async function TownPage({ params }: Props) {
                 Websites for {name} businesses
               </h2>
               <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink/70">
-                Whatever you do, I&apos;ll build a site around how your customers
-                find you and book. Here are some of the businesses I build for
-                in {name}:
+                A salon and a plumber need very different websites, so we
+                build each one around how that kind of business wins
+                customers. Pick yours to see what we&apos;d put on it.
               </p>
               <div className="mt-8">
                 <LinkChips
@@ -181,15 +171,11 @@ export default async function TownPage({ params }: Props) {
         </section>
 
         <WorkGrid
-          heading={`Real websites I've built in Hertfordshire.`}
-          intro={`Have a look at recent work, then imagine your ${name} business here.`}
+          heading="Some of our recent work."
           items={localWork}
         />
 
-        <Pricing
-          heading={`Web design prices for ${name} businesses.`}
-          intro="The same clear prices wherever you are. Spread the cost with a small deposit and a monthly fee, or pay once and own it outright. Either way, you see your free homepage design before you pay a penny."
-        />
+        <PriceTeaser heading={`What a website for your ${name} business costs.`} />
 
         {/* FAQ */}
         <section id="faq" className="border-b-[2.5px] border-ink bg-paper px-5 py-24 md:px-10 md:py-32">
@@ -199,7 +185,7 @@ export default async function TownPage({ params }: Props) {
                 FAQ
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold tracking-tighter md:text-5xl">
-                Questions from {name} businesses.
+                Questions about web design in {name}.
               </h2>
             </Reveal>
             <FaqList items={pageFaqs} />

@@ -6,17 +6,17 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
 import WorkGrid from "@/components/WorkGrid";
-import Pricing from "@/components/Pricing";
+import PriceTeaser from "@/components/PriceTeaser";
 import FaqList, { faqJsonLd } from "@/components/FaqList";
 import ContactSection from "@/components/ContactSection";
 import ReferralBanner from "@/components/ReferralBanner";
 import JsonLd from "@/components/JsonLd";
 import { LinkChips } from "@/components/PageHero";
+import AdviceBand from "@/components/AdviceBand";
+import ServiceIcon from "@/components/ServiceIcon";
+import Link from "next/link";
 import {
-  Globe,
   CalendarCheck,
-  Wrench,
-  DeviceMobile,
   ArrowRight,
   Sparkle,
   Handshake,
@@ -28,6 +28,7 @@ import {
 import { PHONE_DISPLAY, PHONE_TEL, SITE_URL, WHATSAPP, businessJsonLd, faqs, featuredWork } from "@/lib/site";
 import { shortName, towns } from "@/lib/towns";
 import { industries } from "@/lib/industries";
+import { fromPrice, services } from "@/lib/services";
 
 // The homepage title leads with what people search for ("web design Stevenage").
 export const metadata: Metadata = {
@@ -35,39 +36,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const services = [
-  {
-    icon: Globe,
-    num: "01",
-    title: "A website, built & managed for you",
-    copy: "Clean, mobile-friendly websites that showcase your business properly. We handle the design, hosting, and updates, so you just send us what you'd like changed.",
-  },
-  {
-    icon: CalendarCheck,
-    num: "02",
-    title: "Online booking systems",
-    copy: "Let customers book around the clock. Perfect for salons, barbers, therapists, tutors, and anyone tired of missed calls.",
-  },
-  {
-    icon: Wrench,
-    num: "03",
-    title: "Online shops & custom software",
-    copy: "From e-commerce stores to internal tools that save you hours each week, we build software around exactly what your business needs.",
-  },
-  {
-    icon: DeviceMobile,
-    num: "04",
-    title: "Apps for phones & the web",
-    copy: "Got an app idea, or need a portal for your customers? We build iPhone, Android and web apps, explained in plain English and priced up front.",
-  },
+const included = [
+  { icon: Sparkle, title: "Design, build and hosting", copy: "From first sketch to keeping it online." },
+  { icon: Handshake, title: "Changes whenever you need them", copy: "Send a text and we'll update the site." },
+  { icon: CalendarCheck, title: "Online booking", copy: "For businesses that run on appointments." },
+  { icon: ShieldCheck, title: "Plain English", copy: "We'll never ask you what a DNS record is." },
 ];
 
-const included = [
-  { icon: Sparkle, title: "Design, build & hosting", copy: "All sorted, start to finish." },
-  { icon: Handshake, title: "Ongoing updates", copy: "Text or email me what needs changing." },
-  { icon: CalendarCheck, title: "Booking, where you need it", copy: "Streamlined scheduling for appointment-led businesses." },
-  { icon: ShieldCheck, title: "Plain-English support", copy: "No tech jargon, ever." },
-];
+// Custom builds are for people who go looking for them, so the homepage leaves them out.
+const homeServices = services.filter((s) => s.slug !== "custom-built");
 
 export default function EJScottLanding() {
   return (
@@ -111,10 +88,8 @@ export default function EJScottLanding() {
 
                 <div>
                   <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-ink/70 md:text-xl">
-                    We design, build and manage your entire online
-                    presence. Website, bookings, and updates, all handled
-                    for you. Perfect for busy owners who&apos;d rather leave
-                    the tech to us, wherever your business is based.
+                    We build websites for small businesses, then stick around
+                    to keep them running.
                   </p>
                 </div>
 
@@ -124,14 +99,14 @@ export default function EJScottLanding() {
                       href="#contact"
                       className="sticker group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-semibold text-cream transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none"
                     >
-                      Get your free design
+                      Get a quote
                       <ArrowRight className="transition-transform group-hover:translate-x-1" weight="bold" />
                     </a>
                     <a
-                      href="#pricing"
+                      href="/pricing"
                       className="text-base font-semibold underline decoration-2 underline-offset-4 hover:text-blue"
                     >
-                      See prices
+                      See pricing
                     </a>
                   </div>
                   <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink/70">
@@ -139,7 +114,7 @@ export default function EJScottLanding() {
                       <Check weight="bold" className="text-green-deep" /> From £39/month
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <Check weight="bold" className="text-green-deep" /> No payment until you love the design
+                      <Check weight="bold" className="text-green-deep" /> Fixed prices
                     </li>
                     <li className="flex items-center gap-1.5">
                       <Check weight="bold" className="text-green-deep" /> Hertfordshire-based, UK-wide
@@ -165,26 +140,31 @@ export default function EJScottLanding() {
               <h2 className="mt-4 max-w-[26ch] font-display text-4xl font-semibold tracking-tighter md:text-5xl">
                 We handle the tech, you run the business.
               </h2>
-              <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink/70">
-                Not confident with computers? No problem. We take care of your
-                entire online presence, building it, hosting it, and keeping
-                it up to date, so you can focus on what you do best.
-              </p>
             </Reveal>
 
-            <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-              {services.map((s, i) => (
-                <Reveal key={s.title} delay={i * 0.12}>
-                  <div className="sticker h-full rounded-3xl bg-white p-8 transition-transform hover:-translate-y-1">
+            <div className="mt-16 grid gap-6 md:grid-cols-3">
+              {homeServices.map((s, i) => (
+                <Reveal key={s.slug} delay={i * 0.12}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="sticker group flex h-full flex-col rounded-3xl bg-white p-8 transition-transform hover:-translate-y-1"
+                  >
                     <div className="flex items-center justify-between">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-ink bg-green">
-                        <s.icon size={24} weight="bold" />
+                        <ServiceIcon slug={s.slug} />
                       </div>
-                      <span className="font-display text-sm font-semibold text-ink/30">{s.num}</span>
+                      <span className="font-display text-sm font-semibold text-ink/30">0{i + 1}</span>
                     </div>
                     <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">{s.title}</h3>
-                    <p className="mt-3 leading-relaxed text-ink/65">{s.copy}</p>
-                  </div>
+                    <p className="mt-3 flex-1 leading-relaxed text-ink/65">{s.card}</p>
+                    <p className="mt-6 font-display text-lg font-semibold tracking-tight">
+                      {s.plan === "Custom build" ? "Fixed price, agreed up front" : fromPrice(s.plan)}
+                    </p>
+                    <span className="mt-2 inline-flex items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4 group-hover:text-blue">
+                      Find out more
+                      <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
                 </Reveal>
               ))}
             </div>
@@ -193,7 +173,9 @@ export default function EJScottLanding() {
 
         <WorkGrid items={featuredWork} />
 
-        <Pricing />
+        <PriceTeaser websitesOnly />
+
+        <AdviceBand formHref="#contact" />
 
         {/* ABOUT */}
         <section id="about" className="border-b-[2.5px] border-ink px-5 py-24 md:px-10 md:py-32">
@@ -204,24 +186,24 @@ export default function EJScottLanding() {
                   About
                 </p>
                 <h2 className="mt-4 font-display text-4xl font-semibold tracking-tighter md:text-5xl">
-                  Hi, I&apos;m Ethan. You&apos;ll deal with me, start to finish.
+                  A web studio that still picks up the phone.
                 </h2>
                 <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/70">
                   <p>
-                    EJSCOTT Group is me. I design, build and look after
-                    websites and apps for business owners who&apos;d rather
-                    not deal with the tech themselves. I grew up in Hitchin,
-                    live in Stevenage, and work with clients right across
-                    Hertfordshire and the UK.
+                    You&apos;ll deal with Ethan, our founder, from the first call
+                    to the hundredth small change.
                   </p>
                   <p>
-                    No call centres, no account managers, no being passed
-                    around. You get my mobile number, and when something
-                    needs changing, you text me and it gets done. I
-                    don&apos;t hand you a site and disappear. Hosting,
-                    security, updates and changes are all looked after, so if
-                    you&apos;re not a &ldquo;computer person&rdquo;,
-                    that&apos;s exactly what I&apos;m here for.
+                    You don&apos;t need to know how websites work. We keep yours
+                    running, and changes are a text away.
+                  </p>
+                  <p>
+                    <Link
+                      href="/how-we-work"
+                      className="font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-blue"
+                    >
+                      How we work
+                    </Link>
                   </p>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-4">
@@ -237,7 +219,7 @@ export default function EJScottLanding() {
                     rel="noreferrer"
                     className="sticker-sm inline-flex items-center gap-2 rounded-full bg-green px-5 py-2.5 font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none"
                   >
-                    <WhatsappLogo weight="bold" /> WhatsApp me
+                    <WhatsappLogo weight="bold" /> WhatsApp us
                   </a>
                 </div>
               </Reveal>
@@ -245,7 +227,7 @@ export default function EJScottLanding() {
               <Reveal delay={0.15}>
                 <div className="sticker rounded-3xl bg-white p-8 md:p-10">
                   <h3 className="font-display text-xl font-semibold">
-                    What I take care of for you
+                    What we take care of
                   </h3>
                   <div className="mt-6 grid gap-4">
                     {included.map((f) => (
@@ -277,8 +259,8 @@ export default function EJScottLanding() {
                 Web design across Hertfordshire.
               </h2>
               <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-ink/70">
-                From Hitchin, where I grew up, to Stevenage, where I live, and
-                every town in between.
+                Based in Stevenage, building for businesses right across the
+                county.
               </p>
               <div className="mt-8">
                 <LinkChips
@@ -291,11 +273,11 @@ export default function EJScottLanding() {
                 Industries
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-tighter md:text-4xl">
-                Built around your business.
+                Built around the way you work.
               </h2>
               <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-ink/70">
-                Salons need booking, trades need the phone to ring, cafés need
-                their menu front and centre. See what I&apos;d build for you.
+                A salon needs a booking page and a plumber needs the phone to
+                ring. Every site starts with what your customers want.
               </p>
               <div className="mt-8">
                 <LinkChips

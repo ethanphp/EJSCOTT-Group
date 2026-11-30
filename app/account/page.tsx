@@ -96,7 +96,7 @@ export default async function AccountPage() {
       </section>
 
       <p className="mt-14 text-sm text-ink/60">
-        Payments are handled securely by Stripe. Something not look right? Call or text me on {PHONE_DISPLAY}.
+        Payments are handled securely by Stripe. Something not look right? Call or text us on {PHONE_DISPLAY}.
       </p>
     </PortalShell>
   );

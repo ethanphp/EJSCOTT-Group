@@ -55,12 +55,12 @@ export async function requestLoginLink(_prev: LoginState, formData: FormData): P
 
     const ok = await sendLoginLink(primary.email ?? email, primary.name ?? null, link);
     if (!ok) {
-      return { status: "error", message: "Sorry, I couldn't send the email just now." };
+      return { status: "error", message: "Sorry, we couldn't send the email just now." };
     }
     return sent;
   } catch (error) {
     console.error("Login link request failed", error);
-    return { status: "error", message: "Sorry, something went wrong on my side." };
+    return { status: "error", message: "Sorry, something went wrong on our side." };
   }
 }
 

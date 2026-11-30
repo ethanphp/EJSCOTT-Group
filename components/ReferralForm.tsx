@@ -45,11 +45,11 @@ export default function ReferralForm() {
         setForm(emptyForm);
       } else {
         const data = await res.json().catch(() => null);
-        setErrorMessage(data?.error ?? "Something went wrong sending your referral.");
+        setErrorMessage(data?.error ?? "Something went wrong while sending your referral.");
         setStatus("error");
       }
     } catch {
-      setErrorMessage("Couldn't connect. Check your internet and try again.");
+      setErrorMessage("We couldn't connect. Check your internet connection and try again.");
       setStatus("error");
     }
   }
@@ -61,11 +61,11 @@ export default function ReferralForm() {
           <Check size={28} weight="bold" />
         </span>
         <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight">
-          Thanks{sentName ? `, ${sentName}` : ""}. Referral received.
+          Thanks{sentName ? `, ${sentName}` : ""}, we&apos;ve got your referral.
         </h3>
         <p className="mt-3 text-ink/70">
-          I&apos;ll let you know when they get in touch, and again when your
-          reward is on its way.
+          We&apos;ll let you know when they get in touch with us, and again
+          when your reward is on its way.
         </p>
         <button
           type="button"
@@ -106,7 +106,7 @@ export default function ReferralForm() {
             onChange={handleChange}
             type="text"
             required
-            placeholder="So I can send your reward"
+            placeholder="So we can send your reward"
             className={inputClass}
           />
         </div>
@@ -156,14 +156,14 @@ export default function ReferralForm() {
           value={form.theirContact}
           onChange={handleChange}
           type="text"
-          placeholder="Only if they're happy for me to get in touch"
+          placeholder="Only if they're happy for us to get in touch"
           className={inputClass}
         />
       </div>
 
       <div className="mt-6 flex flex-col gap-2">
         <label htmlFor="ref-message" className="text-sm font-semibold">
-          Anything I should know? <span className="font-normal text-ink/50">(optional)</span>
+          Anything we should know? <span className="font-normal text-ink/50">(optional)</span>
         </label>
         <textarea
           id="ref-message"
@@ -201,11 +201,11 @@ export default function ReferralForm() {
 
       {status === "error" && (
         <p role="alert" className="mt-4 rounded-xl border-2 border-ink bg-[#ffe1dc] px-4 py-3 text-center text-sm font-medium">
-          {errorMessage} You can also call or WhatsApp me on {PHONE_DISPLAY}.
+          {errorMessage} You can also call or WhatsApp us on {PHONE_DISPLAY}.
         </p>
       )}
       <p className="mt-4 text-center text-xs text-ink/60">
-        Only share their details if they&apos;re happy for me to get in touch.{" "}
+        Only share their details if they&apos;re happy for us to get in touch.{" "}
         <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy policy</a>
       </p>
     </form>

@@ -1,10 +1,11 @@
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
+import GuaranteeBadge from "@/components/GuaranteeBadge";
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP, company } from "@/lib/site";
 
 export default function ContactSection({
   heading = "Let's get you online.",
-  intro = "Tell me a bit about your business. I'll get back to you with a clear price and a free homepage design to look at. No payment until you're happy, and most websites are live within a week.",
+  intro = "Tell us about your business and we'll reply the same working day.",
   defaultNeed,
   source,
 }: {
@@ -36,7 +37,7 @@ export default function ContactSection({
           </a>{" "}
           or{" "}
           <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold text-blue hover:underline">
-            message me on WhatsApp
+            message us on WhatsApp
           </a>
           . Or email{" "}
           <a href={`mailto:${company.email}`} className="font-semibold text-blue hover:underline">
@@ -44,6 +45,8 @@ export default function ContactSection({
           </a>
           .
         </p>
+
+        <GuaranteeBadge className="mx-auto mt-10 max-w-[560px]" />
       </div>
     </section>
   );

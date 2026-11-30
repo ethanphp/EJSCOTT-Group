@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
 import PageHero, { LinkChips } from "@/components/PageHero";
 import WorkGrid from "@/components/WorkGrid";
-import Pricing from "@/components/Pricing";
+import PriceTeaser from "@/components/PriceTeaser";
 import FaqList, { faqJsonLd } from "@/components/FaqList";
 import ContactSection from "@/components/ContactSection";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
@@ -28,10 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!industry) return {};
 
   const title = industry.title;
-  const isCustom = industry.plan === "App or custom software";
-  const description = `${industry.title} in Hertfordshire and across the UK. ${industry.hook} ${
-    isCustom ? "Fixed prices, agreed up front." : "From £39/month, with a free homepage design first."
-  } Call ${PHONE_DISPLAY}.`;
+  const isCustom = industry.plan === "Custom build";
+  const description = `${industry.hook} ${
+    isCustom
+      ? "We're in Hertfordshire, and every price is fixed before work starts"
+      : "We're in Hertfordshire, and websites start at £39 a month"
+  }; call ${PHONE_DISPLAY}.`;
   const url = `/websites-for/${industry.slug}`;
 
   return {
@@ -51,10 +53,10 @@ export default async function IndustryPage({ params }: Props) {
   const pageFaqs = [...industry.faqs, generalFaqs[0], generalFaqs[2], generalFaqs[3]];
   const related = industry.related.map(getIndustry).filter((i) => i !== undefined);
   const example = industry.workIndex !== undefined ? work[industry.workIndex] : undefined;
-  const isCustom = industry.plan === "App or custom software";
+  const isCustom = industry.plan === "Custom build";
   const isApps = industry.slug === "startups-and-app-ideas";
   const defaultNeed = isApps
-    ? "App or custom software"
+    ? "Custom build"
     : industry.slug === "shops-and-retail"
       ? "Online shop"
       : industry.plan;
@@ -78,7 +80,7 @@ export default async function IndustryPage({ params }: Props) {
             },
             breadcrumbJsonLd([
               { name: "Home", url: SITE_URL },
-              { name: "Who I build for", url: `${SITE_URL}/websites-for` },
+              { name: "Who we build for", url: `${SITE_URL}/websites-for` },
               { name: industry.name, url },
             ]),
             faqJsonLd(pageFaqs),
@@ -92,14 +94,14 @@ export default async function IndustryPage({ params }: Props) {
         <PageHero
           breadcrumbs={[
             { name: "Home", href: "/" },
-            { name: "Who I build for", href: "/websites-for" },
+            { name: "Who we build for", href: "/websites-for" },
             { name: industry.name, href: `/websites-for/${industry.slug}` },
           ]}
           title={industry.title}
           lead={industry.lead}
           checks={
             isApps
-              ? ["Fixed price, agreed up front", "Plain English, no jargon", "Looked after once it's live"]
+              ? ["Fixed price up front", "Plain English", "Looked after once live"]
               : undefined
           }
         />
@@ -113,7 +115,7 @@ export default async function IndustryPage({ params }: Props) {
                   Sound familiar?
                 </p>
                 <h2 className="mt-4 font-display text-4xl font-semibold tracking-tighter md:text-5xl">
-                  The problems I fix.
+                  The problems we fix.
                 </h2>
                 <ul className="mt-8 space-y-4">
                   {industry.problems.map((p) => (
@@ -146,17 +148,16 @@ export default async function IndustryPage({ params }: Props) {
 
         {example ? (
           <WorkGrid
-            heading="I've built one of these already."
-            intro="A real project for a real Hertfordshire business. Have a look, then imagine yours."
+            heading="We've built one of these already."
             items={[example]}
           />
         ) : (
-          <WorkGrid intro="A couple of recent projects. Every site is designed around the business it's for." />
+          <WorkGrid />
         )}
 
-        <Pricing
+        <PriceTeaser
           highlight={industry.plan}
-          heading={isCustom ? "Fixed prices, agreed before we start." : "Clear prices. No surprises."}
+          heading={isCustom ? "A fixed price, agreed before we start." : "Prices you can see before you ring."}
         />
 
         {/* FAQ */}
@@ -182,8 +183,9 @@ export default async function IndustryPage({ params }: Props) {
                 Working across Hertfordshire
               </h2>
               <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-ink/70">
-                I&apos;m based in Stevenage and work with {industry.name.toLowerCase()} all over the
-                county, and further afield by phone and video call.
+                We&apos;re based in Stevenage and work with{" "}
+                {industry.name.toLowerCase()} all over the county, and further
+                afield by phone and video call.
               </p>
               <div className="mt-8">
                 <LinkChips
@@ -199,13 +201,13 @@ export default async function IndustryPage({ params }: Props) {
             </div>
             <div>
               <h2 className="font-display text-3xl font-semibold tracking-tighter md:text-4xl">
-                Related
+                Similar businesses
               </h2>
               <div className="mt-8">
                 <LinkChips
                   links={[
                     ...related.map((i) => ({ href: `/websites-for/${i.slug}`, label: i.name })),
-                    { href: "/websites-for", label: "Everyone I build for" },
+                    { href: "/websites-for", label: "Everyone we build for" },
                   ]}
                 />
               </div>
@@ -214,10 +216,10 @@ export default async function IndustryPage({ params }: Props) {
         </section>
 
         <ContactSection
-          heading={isApps ? "Tell me about your idea." : "Let's get you online."}
+          heading={isApps ? "Tell us about your idea." : "Let's get you online."}
           intro={
             isApps
-              ? "Tell me what you'd like to build. I'll get back to you with questions, a plain-English plan and a fixed price. No jargon, and no obligation."
+              ? "However rough the idea, tell us what you'd like to build. You'll get a plain-English plan and a fixed price."
               : undefined
           }
           defaultNeed={defaultNeed}

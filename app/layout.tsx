@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | EJSCOTT Group",
   },
   description:
-    "Websites, booking systems and apps for small businesses in Hertfordshire and across the UK. Designed, hosted and looked after for you, from £39/month. Free homepage design before you pay.",
+    "Websites, booking systems and apps for small businesses in Hertfordshire and across the UK. Designed, hosted and looked after for you, from £39/month.",
   keywords: [
     "web design Hertfordshire",
     "small business websites UK",

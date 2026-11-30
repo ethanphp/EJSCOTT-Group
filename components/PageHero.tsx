@@ -6,9 +6,9 @@ export default function PageHero({
   breadcrumbs,
   title,
   lead,
-  checks = ["From £39/month", "No payment until you love the design", "Most sites live in a week"],
-  cta = { href: "#contact", label: "Get your free design" },
-  secondary = { href: "#pricing", label: "See prices" },
+  checks = ["From £39/month", "Fixed prices", "Most sites live in a week"],
+  cta = { href: "#contact", label: "Get a quote" },
+  secondary = { href: "/pricing", label: "See pricing" },
 }: {
   breadcrumbs: { name: string; href: string }[];
   title: ReactNode;

@@ -17,8 +17,7 @@ export default function ReferralBanner() {
                 Know a business that needs a website?
               </h2>
               <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-white/85">
-                Refer them and get {referral.clientReward} if you&apos;re a client, or{" "}
-                {referral.otherReward} if you&apos;re not. They get {referral.friendDiscount} too.
+                {`Introduce them and you'll get ${referral.clientReward} if you're a client, or ${referral.otherReward} if you're not. They'll get ${referral.friendDiscount} their deposit too.`}
               </p>
             </div>
           </div>

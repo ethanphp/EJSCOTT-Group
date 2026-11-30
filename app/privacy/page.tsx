@@ -66,19 +66,19 @@ export default function PrivacyPage() {
             Privacy policy
           </p>
           <h1 className="mt-3 font-display text-5xl font-semibold leading-[1.05] tracking-tighter md:text-6xl">
-            How I look after your details.
+            How we look after your details.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-ink/70 md:text-xl">
-            This explains what personal details I collect, why, and what you can ask me to do
-            with them. The short version: I only use your details to reply to you and do the
-            work you ask for. I never sell them.
+            This explains what personal details we collect, why, and what you can ask us to do
+            with them. The short version: we only use your details to reply to you and do the
+            work you ask for. We never sell them.
           </p>
           <p className="mt-4 text-sm text-ink/60">Last updated {LAST_UPDATED}.</p>
 
-          <Section heading="Who I am">
+          <Section heading="Who we are">
             <p>
               This website is run by {company.legalName} (&ldquo;EJSCOTT Group&rdquo;,
-              &ldquo;I&rdquo;, &ldquo;me&rdquo;), a company registered in {company.registeredIn}{" "}
+              &ldquo;we&rdquo;, &ldquo;us&rdquo;), a company registered in {company.registeredIn}{" "}
               with company number {company.number}. The registered office is{" "}
               {company.registeredOffice}.
             </p>
@@ -92,27 +92,27 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section heading="What I collect">
+          <Section heading="What we collect">
             <ul>
               <li>
-                <strong className="text-ink">When you ask for a free design or quote:</strong>{" "}
+                <strong className="text-ink">When you ask for a quote:</strong>{" "}
                 your name, business name, email or phone number, what you&apos;re looking for,
-                your message, and who recommended me if you tell me.
+                your message, and who recommended us if you tell us.
               </li>
               <li>
                 <strong className="text-ink">When you refer a business:</strong> your name and
                 contact details, whether you&apos;re a client, and the business you&apos;re
-                referring. You can also give me their contact details. Please only do that if
-                they&apos;re happy for me to get in touch.
+                referring. You can also give us their contact details. Please only do that if
+                they&apos;re happy for us to get in touch.
               </li>
               <li>
-                <strong className="text-ink">When you call, text, email or WhatsApp me:</strong>{" "}
-                your number or email address and whatever you send me.
+                <strong className="text-ink">When you call, text, email or WhatsApp us:</strong>{" "}
+                your number or email address and whatever you send us.
               </li>
               <li>
                 <strong className="text-ink">When you become a client:</strong> the contact,
                 billing and payment details needed to invoice you, plus the content you send
-                me for your website or app.
+                us for your website or app.
               </li>
               <li>
                 <strong className="text-ink">When you visit the site:</strong> anonymous visit
@@ -122,12 +122,12 @@ export default function PrivacyPage() {
             </ul>
           </Section>
 
-          <Section heading="Why I use it, and the legal basis">
+          <Section heading="Why we use it, and the legal basis">
             <ul>
               <li>
                 <strong className="text-ink">To reply to your enquiry and prepare your design or
                 quote.</strong> This is to take steps you&apos;ve asked for before a contract,
-                or my legitimate interest in replying to people who contact me.
+                or our legitimate interest in replying to people who contact us.
               </li>
               <li>
                 <strong className="text-ink">To do the work and look after your site or
@@ -139,36 +139,36 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong className="text-ink">To run the referral scheme and contact a referred
-                business once.</strong> This is my legitimate interest in growing the business
-                through recommendations. If they&apos;re not interested, I won&apos;t contact
+                business once.</strong> This is our legitimate interest in growing the business
+                through recommendations. If they&apos;re not interested, we won&apos;t contact
                 them again.
               </li>
               <li>
                 <strong className="text-ink">To understand how the site is used and improve
-                it.</strong> This is my legitimate interest, using anonymous statistics only.
+                it.</strong> This is our legitimate interest, using anonymous statistics only.
               </li>
             </ul>
-            <p>I don&apos;t send marketing emails, and I don&apos;t sell or rent your details to anyone.</p>
+            <p>We don&apos;t send marketing emails, and we don&apos;t sell or rent your details to anyone.</p>
           </Section>
 
           <Section heading="Who else sees it">
-            <p>I use a small number of trusted services to run the business. They only handle your details on my instructions:</p>
+            <p>We use a small number of trusted services to run the business. They only handle your details on our instructions:</p>
             <ul>
               <li><strong className="text-ink">Vercel</strong>, which keeps this website online.</li>
-              <li><strong className="text-ink">Resend</strong>, which delivers form enquiries to my inbox.</li>
+              <li><strong className="text-ink">Resend</strong>, which delivers form enquiries to our inbox.</li>
               <li><strong className="text-ink">Cloudflare</strong>, for anonymous visit statistics.</li>
-              <li>My email, phone and WhatsApp providers, when you contact me that way.</li>
-              <li>My accountant, and payment and banking providers, for client invoices and records.</li>
+              <li>Our email, phone and WhatsApp providers, when you contact us that way.</li>
+              <li>Our accountant, and payment and banking providers, for client invoices and records.</li>
             </ul>
             <p>
               Some of these services are based in, or store data in, the United States. Where
               that happens, they&apos;re covered by UK-approved safeguards such as the UK
               Extension to the EU-US Data Privacy Framework or standard contractual clauses.
             </p>
-            <p>I&apos;ll only share your details with anyone else if the law requires it.</p>
+            <p>We&apos;ll only share your details with anyone else if the law requires it.</p>
           </Section>
 
-          <Section heading="How long I keep it">
+          <Section heading="How long we keep it">
             <ul>
               <li>
                 <strong className="text-ink">Enquiries and referrals that don&apos;t go
@@ -180,7 +180,7 @@ export default function PrivacyPage() {
                 requires.
               </li>
             </ul>
-            <p>You can ask me to delete your details sooner, and I will unless I&apos;m legally required to keep them.</p>
+            <p>You can ask us to delete your details sooner, and we will unless we&apos;re legally required to keep them.</p>
           </Section>
 
           <Section heading="Cookies and analytics">
@@ -193,30 +193,30 @@ export default function PrivacyPage() {
           </Section>
 
           <Section heading="Your rights">
-            <p>Under UK data protection law you can ask me to:</p>
+            <p>Under UK data protection law you can ask us to:</p>
             <ul>
-              <li>give you a copy of the details I hold about you</li>
+              <li>give you a copy of the details we hold about you</li>
               <li>correct anything that&apos;s wrong</li>
               <li>delete your details</li>
-              <li>stop or limit how I use them, or object to me using them</li>
+              <li>stop or limit how we use them, or object to us using them</li>
               <li>send your details to you or another organisation in a common format</li>
             </ul>
             <p>
-              Just email {email}. There&apos;s no charge, and I&apos;ll reply within one month.
+              Just email {email}. There&apos;s no charge, and we&apos;ll reply within one month.
             </p>
           </Section>
 
           <Section heading="Keeping it safe">
             <p>
-              Your details are kept in secure, password-protected accounts that only I can
+              Your details are kept in secure, password-protected accounts that only Ethan can
               access. The website is served over a secure, encrypted connection.
             </p>
           </Section>
 
           <Section heading="Complaints">
             <p>
-              If you&apos;re unhappy with how I&apos;ve handled your details, please tell me
-              first so I can put it right. You can also complain to the Information
+              If you&apos;re unhappy with how we&apos;ve handled your details, please tell us
+              first so we can put it right. You can also complain to the Information
               Commissioner&apos;s Office (ICO) at{" "}
               <a
                 href="https://ico.org.uk/make-a-complaint/"
@@ -231,7 +231,7 @@ export default function PrivacyPage() {
           </Section>
 
           <Section heading="Changes to this policy">
-            <p>If anything changes, I&apos;ll update this page and the date at the top.</p>
+            <p>If anything changes, we&apos;ll update this page and the date at the top.</p>
           </Section>
         </article>
       </main>

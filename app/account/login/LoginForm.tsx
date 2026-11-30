@@ -19,8 +19,8 @@ export default function LoginForm({ expired }: { expired: boolean }) {
         </span>
         <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight">Check your email.</h2>
         <p className="mt-3 leading-relaxed text-ink/70">
-          If that address has invoices with me, a login link is on its way. It works once and
-          runs out in 20 minutes. Nothing there? Check your junk folder, or call me on{" "}
+          If that address has invoices with us, a login link is on its way. It works once and
+          runs out in 20 minutes. Nothing there? Check your junk folder, or call us on{" "}
           {PHONE_DISPLAY}.
         </p>
       </div>
@@ -48,7 +48,7 @@ export default function LoginForm({ expired }: { expired: boolean }) {
       </button>
       {state.status === "error" && (
         <Notice tone="error">
-          {state.message} You can also call or WhatsApp me on {PHONE_DISPLAY}.
+          {state.message} You can also call or WhatsApp us on {PHONE_DISPLAY}.
         </Notice>
       )}
     </form>

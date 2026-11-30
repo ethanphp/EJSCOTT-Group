@@ -4,7 +4,7 @@ The single source of truth for how EJSCOTT Group looks, sounds and sells, on the
 website, in print and on social. `AGENTS.md` requires all UI to follow this file.
 Where a value lives in code, the file is named so the two can't drift apart.
 
-Last updated 2026-10-12.
+Last updated 2026-11-30.
 
 ---
 
@@ -17,7 +17,7 @@ Last updated 2026-10-12.
 | **Who for** | Busy owners of small local businesses who would rather not deal with the tech, plus referred custom builds |
 | **Where** | Hertfordshire first, UK-wide by phone, video and WhatsApp |
 | **Core promise** | We handle the tech, you run the business |
-| **Lead offer** | A free homepage design before you pay anything |
+| **Lead offer** | Clear, fixed prices. A free homepage design is offered, quietly |
 | **Personality** | Friendly, plain-spoken, local, a bit playful, never corporate |
 
 ### Positioning
@@ -135,8 +135,8 @@ Fonts made Vercel builds fail. Never use Inter. Licences are in `app/fonts/`.
 | Small | `text-sm text-ink/60` | Captions, form hints |
 
 Headlines are sentence case and usually end with a full stop
-("We handle the tech, you run the business."). Key words in a headline can sit
-on a sticker (`StickerBadge`), at most two per headline.
+("We handle the tech, you run the business."). Only the homepage hero puts words
+on stickers (`StickerBadge`, at most two). Every other headline is plain text.
 
 ---
 
@@ -152,7 +152,7 @@ offset ink shadow, like a sticker on a page. No blur, no soft shadows.
 
 - **Corners:** buttons and chips `rounded-full`; cards `rounded-3xl`; icon tiles
   `rounded-xl`/`rounded-lg`; inputs `rounded-xl`.
-- **Tilt:** stickers that label or highlight (headline words, "Most popular",
+- **Tilt:** stickers that label or highlight (homepage headline words, "Most popular",
   "Most sites live in a week") tilt 2–6°. Cards and buttons stay straight.
 - **Interaction:** hover lifts 2 px (`hover:-translate-y-0.5`); press sinks and
   drops the shadow (`active:translate-y-0 active:shadow-none`).
@@ -167,7 +167,7 @@ offset ink shadow, like a sticker on a page. No blur, no soft shadows.
 - Sections: `py-24 md:py-32`. Text blocks are kept narrow (`max-w-[60ch]`).
 - Grids: 3–4 equal columns on desktop, one column on phones. Gaps `gap-6`/`gap-8`.
 - Every page ends with the contact section, then the footer.
-- Mobile: a fixed Call / WhatsApp / Free design bar sits at the bottom of every page
+- Mobile: a fixed Call / WhatsApp / Get a quote bar sits at the bottom of every page
   (`MobileContactBar`); the footer has extra bottom padding so it's never hidden.
 
 ---
@@ -179,24 +179,31 @@ don't restyle copies.
 
 | Component | Looks like |
 |---|---|
-| `SiteHeader` | Cream bar, logo left, links, blue "Get a free design" pill. Sticky |
+| `SiteHeader` | Cream bar, logo left, links, blue "Get a quote" pill. Sticky |
 | `MobileMenu` | Below `lg`: white sticker menu button; panel slides down with large Space Grotesk links and a blue CTA |
 | `SiteFooter` | Ink, dark logo, phone, WhatsApp and email, referral link, all town and industry links |
-| `MobileContactBar` | Phones only: ink "Call", green "WhatsApp" and blue "Free design" pills |
+| `MobileContactBar` | Phones only: ink "Call", green "WhatsApp" and blue "Get a quote" pills |
 | `PageHero` | Breadcrumbs, headline, lead, ink CTA + underlined secondary link, three ticks |
-| `Pricing` | Deposit + monthly / pay-once toggle, three plan cards, best fit in green |
+| `SimpleHero` | Centred plain headline and one short line, nothing else. For pages whose content should start straight away (pricing, services, how we work) |
+| `Pricing` | Only on `/pricing`. Deposit + monthly / pay-once toggle, three plan cards, comparison table |
+| `PriceTeaser` | Every other page: one row of "from" prices and a "See pricing" link |
 | `ContactForm` / `ContactSection` | White sticker form card, blue full-width submit |
 | `FaqList` | White `sticker-sm` accordions with a rotating plus |
 | `WorkGrid` | Ink section, real project screenshots, cream "View site" pills |
 | `ReferralBanner` | Blue band, green gift tile, cream "Refer a business" pill |
 | `StickerBadge` | Tilted green or blue sticker for headline words |
+| `ServicesMenu` | Desktop "Services" dropdown in the header: white sticker panel, one row per service with its "from" price |
+| `ProofStrip` | Homepage, under the hero: big Space Grotesk figures with a "Last updated" date. True figures only (`proof` in `lib/site.ts`) |
+| `AdviceBand` | Paper band after pricing: "Not sure which is right for you?" with Call, WhatsApp and a form link |
+| `GuaranteeBadge` | White sticker card with a tilted green seal: the fixed-price promise (`guarantee` in `lib/site.ts`). Under pricing and the contact form |
+| `ServiceIcon` | The Phosphor icon for each service slug |
 
 **Buttons**
 
 | Type | Style | Use |
 |---|---|---|
 | Primary | Ink pill, cream text, `.sticker`, arrow icon | Main hero action |
-| Call to action | Blue pill, white text, `.sticker-sm` | "Get a free design", form submit, plan buttons |
+| Call to action | Blue pill, white text, `.sticker-sm` | "Get a quote", form submit, plan buttons |
 | Secondary | White or cream pill, ink text, `.sticker-sm` | "View site", chips, phone |
 | Text link | Semibold, `underline decoration-2 underline-offset-4` | "See prices", in-copy links |
 
@@ -225,22 +232,83 @@ box with an ink border, never as pop-ups.
 
 ## 9. Voice and tone
 
-- **Plain English.** "No tech jargon, ever" is a promise. Say "keeping your site
-  online", not "hosting infrastructure".
-- **Warm and direct.** Short sentences, contractions, "you" for the customer.
-- **About what's taken care of.** Lead with what the owner no longer has to do.
-- **Honest.** Only claim what's true. No invented reviews, results or local clients.
-- **Same tone for big projects.** Custom software clients get plain English too.
+### The brand idea: we stick around
 
-**"We" or "I"?** Services and Pricing speak as **we** (the studio). About, FAQ
-answers, the contact form, town pages and print speak as **Ethan** ("I").
+Most small-business owners have been let down by a website before. Either they built
+one themselves and never had time to keep it up, or they paid someone who handed it
+over and disappeared. EJSCOTT Group is the opposite of both: we build the site and
+then we stay, answering the phone, making the changes and keeping it running for as
+long as the client is with us.
+
+The sticker look says the same thing without words. Stickers stick. Let the idea
+show up in what we promise and how we talk, and use the phrase "stick around" itself
+sparingly (once or twice on the whole site), so it lands as a line instead of a pun.
+
+### How we sound
+
+Think of a capable, friendly local tradesperson who happens to build websites:
+confident because they're good at it, relaxed because they've done it many times, and
+straight with you about price. Warm, a little dry, never salesy.
+
+- **Short, but whole.** Say the thing once, in a complete sentence, and stop. Most
+  leads and intros are one sentence. Neither clipped fragments ("Small studio. Direct
+  line.") nor long explanations: if a line describes what the reader is looking at
+  ("Every project here is a real business…") or justifies itself, cut it.
+- **When in doubt, leave it out.** A heading with no intro beats a heading with a
+  filler intro.
+- **Be specific.** Facts sell, adjectives don't. "Live within a week" beats "fast".
+  "Text us when your opening hours change" beats "easy updates". Name real towns,
+  real kinds of business and real prices.
+- **Show the customer's world.** The booking that comes in at 11pm on a Sunday, the
+  developer who stopped replying, the menu that's still showing last summer's prices.
+- **A little wit, used lightly.** One wry line per section at most, and never at the
+  customer's expense.
+- **Plain English.** No jargon. If a technical idea matters, say it the way the
+  customer would.
+- **Honest.** Only claim what's true. No invented reviews, results, clients or team.
+
+### What to avoid (the "slop" list)
+
+These patterns make copy sound machine-written. Don't use them:
+- Chains of fragments: "Small studio. Direct line." / "Send it over. It's done."
+- "No X. No Y. Just Z." and other stacked negatives.
+- Tidy groups of three used for rhythm rather than meaning.
+- Colons or dashes used to set up a reveal: "The result: more bookings."
+- Empty openers and closers: "Whether you're…", "Look no further", "so you can focus on
+  what matters most", "take it to the next level", "seamless", "elevate".
+- Explaining what the reader can already see, and describing a feature without saying
+  why it matters to them.
+
+Short items are fine where the format is a list or a label (tick lists, table cells,
+button text, card titles). Paragraphs, leads and card body copy are full sentences.
+
+### Who's speaking
+
+**"We", everywhere on the website.** EJSCOTT Group is a limited company, and "we" is
+the studio. Rules that keep it honest:
+- Never imply a team that doesn't exist: no "our team", "our designers", "our
+  developers", "account managers".
+- Name Ethan in the third person where the personal touch matters: "You'll deal with
+  Ethan from the first call onwards."
+- Personal history (Hitchin, Stevenage) only where it earns its place: the Hitchin and
+  Stevenage town pages. Not on the homepage or in general copy.
+- The one exception: emails and messages that Ethan actually writes and signs
+  (confirmation emails, proposals) speak as "I".
+
+**Quiet offers.** The free homepage design and "your web address is always yours" are
+true, but they're answers, not headlines. Keep them in FAQs and small print, and out of
+heroes, buttons, tick lists and meta descriptions.
+
+**Heroes stay light.** Only the homepage hero has stickers. Pages whose content should
+start straight away (pricing, services, how we work) use `SimpleHero`: a heading and
+one sentence.
 
 | Write this | Not this |
 |---|---|
-| "Just text me what you'd like changed." | "Submit a change request via our portal." |
-| "Most websites are live within a week." | "Get online today." |
-| "Hosting, security and changes, all handled." | "Managed infrastructure and SLAs." |
-| "A booking page customers can use any time." | "A calendar-integrated scheduling microservice." |
+| "When your prices go up, send us a text and the website will match by the end of the day." | "Changes by text. Done." |
+| "Most websites are live within a week of us getting your photos." | "Get online today." |
+| "We keep it online, secure and backed up, so you never have to think about it." | "Managed infrastructure and SLAs." |
+| "Customers can book themselves in at 11pm on a Sunday while you're off the clock." | "24/7 booking. Instant confirmations." |
 
 ---
 
@@ -252,15 +320,17 @@ answers, the contact form, town pages and print speak as **Ethan** ("I").
 | Print / banners | Your business, **online** and **looking the part.** |
 | Services | We handle the tech, you run the business. |
 | Contact | Let's get you online. |
-| About | Hi, I'm Ethan. You'll deal with me, start to finish. |
+| About | A web studio that still picks up the phone. |
 
-- **Main CTA:** "Get your free design" / "Get a free design". Custom and app work
-  uses "Get a fixed quote".
+- **Main CTA:** "Get a quote". Pricing lives on its own page, `/pricing`; other pages
+  link to it rather than repeating the plans.
 - **Turnaround:** "Most websites are live within a week." Never promise "today".
+- **Custom builds stay off the homepage.** The £2,500 tier is for people who go
+  looking for it: services, pricing, and the relevant industry pages.
 - **Prices** (source of truth: `plans`, `faqs` and `referral` in `lib/site.ts`):
   - Starter website: £99 deposit + £39/month (12-month minimum), or £595 once + £15/month
   - Website + bookings: £149 deposit + £59/month, or £995 once + £25/month
-  - Shops, apps & custom: from £2,500, fixed quote paid in 2–3 stages, support from £49/month
+  - Custom built (online shops, apps, software): from £2,500, fixed quote paid in 2–3 stages, support from £49/month
   - Existing sites: care plans from £15/month
   - Change prices in `lib/site.ts`, then check the hero ("From £39/month"), the
     meta description in `app/layout.tsx`, the town pages' FAQs and all print.
@@ -292,6 +362,11 @@ social bios and every print file.
 
 - **Towns:** `lib/towns.ts` → `/web-design/[town]`. **Industries:**
   `lib/industries.ts` → `/websites-for/[industry]`. **Referrals:** `/refer`.
+- **Services:** `lib/services.ts` → `/services` and `/services/[slug]`. Card prices come
+  from `plans` via `fromPrice`, so they follow price changes. **Switching an existing
+  site:** `/switch`. **Promises:** `/how-i-work` (`howIWork` in `lib/site.ts`).
+- The pricing section's side-by-side table is `comparison` in `lib/site.ts`. Update it
+  with `plans`.
 - Personal copy only where it's true: Hitchin (grew up), Stevenage (lives),
   Letchworth (DJ Steve Dee). Never invent local clients or history.
 - Every page needs its own words. Don't swap a town name into copied text.

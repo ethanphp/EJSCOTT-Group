@@ -13,7 +13,7 @@ export const PHONE_DISPLAY = "07942 672887";
 export const PHONE_TEL = "tel:+447942672887";
 export const PHONE_E164 = "+447942672887";
 export const WHATSAPP = "https://wa.me/message/PSC3D7DUXKF6N1";
-export const REPLY_PROMISE = "I reply to every enquiry the same working day.";
+export const REPLY_PROMISE = "We reply to every enquiry the same working day.";
 
 // Legal details, shown in the footer and privacy policy (required for a limited company).
 // Must match Companies House exactly. If the registered office moves, change it here.
@@ -32,7 +32,7 @@ export const plans = [
   {
     name: "Starter website",
     need: "New website",
-    audience: "For sole traders and small local businesses.",
+    audience: "Sole traders and small local businesses.",
     price: {
       monthly: { headline: "£39", unit: "/month", detail: "£99 deposit, then monthly. 12-month minimum." },
       once: { headline: "£595", unit: "one-off", detail: "Then £15/month for hosting and changes." },
@@ -49,7 +49,7 @@ export const plans = [
   {
     name: "Website + bookings",
     need: "Website + bookings",
-    audience: "For salons, barbers, tutors and anyone who takes appointments.",
+    audience: "Salons, barbers, tutors and anyone who takes appointments.",
     price: {
       monthly: { headline: "£59", unit: "/month", detail: "£149 deposit, then monthly. 12-month minimum." },
       once: { headline: "£995", unit: "one-off", detail: "Then £25/month for hosting and changes." },
@@ -64,9 +64,9 @@ export const plans = [
     featured: true,
   },
   {
-    name: "Shops, apps & custom",
-    need: "App or custom software",
-    audience: "For online shops, apps and bigger ideas.",
+    name: "Custom built",
+    need: "Custom build",
+    audience: "Online shops, apps and software, built to fit.",
     price: {
       monthly: { headline: "From £2,500", unit: "", detail: "Fixed quote, paid in 2–3 stages. Support from £49/month." },
       once: { headline: "From £2,500", unit: "", detail: "Fixed quote, paid in 2–3 stages. Support from £49/month." },
@@ -75,8 +75,8 @@ export const plans = [
       "Online shops that take payments",
       "iPhone, Android and web apps",
       "Customer portals and internal tools",
-      "One fixed price, agreed before we start",
-      "Ongoing support, so it keeps running",
+      "One fixed price, agreed up front",
+      "Support from £49/month to keep it running",
     ],
     featured: false,
   },
@@ -91,18 +91,66 @@ export const referral = {
   friendDiscount: "£50 off",
 };
 
+// The short list under the pricing cards. List items, so short is fine.
 export const promises = [
-  "Free homepage design before you pay anything",
   "No hidden costs, ever",
-  "Your web address is always yours",
   "Most websites live within a week",
+  "Changes whenever you need them",
+  "Hosting and security included",
+];
+
+// The named guarantee, shown beside pricing and the contact form. Built only from
+// promises the site already makes, so it never claims more than is true.
+export const guarantee = {
+  name: "Our fixed-price promise",
+  line: "The price we quote is the price you pay, with nothing added at the end."
+};
+
+// Shown under the plan cards: what every plan gets, whichever one you pick.
+export const planIncludes =
+  "Hosting, security and plain-English support come with every plan.";
+
+// Care plans for sites that already exist (see /switch and the pricing section).
+export const CARE_FROM = "£15/month";
+
+// The side-by-side table under the plan cards. One value per plan, in `plans` order.
+// true = included, false = not included, a string = included with a note.
+export const comparison: { feature: string; values: (boolean | string)[] }[] = [
+  { feature: "Pages", values: ["Up to 5", "Up to 8", "As many as it needs"] },
+  { feature: "Designed around your business", values: [true, true, true] },
+  { feature: "Looks great on phones", values: [true, true, true] },
+  { feature: "Contact form, click-to-call and map", values: [true, true, true] },
+  { feature: "Set up to be found on Google", values: [true, true, true] },
+  { feature: "Online booking, open 24/7", values: [false, true, "If you need it"] },
+  { feature: "Take payments online", values: [false, false, true] },
+  { feature: "iPhone, Android and web apps", values: [false, false, true] },
+  { feature: "Hosting, security and backups", values: [true, true, "With a support plan"] },
+  { feature: "Small changes by text or email", values: [true, true, "With a support plan"] },
+  { feature: "Your changes done first", values: [false, true, false] },
+  { feature: "Full price agreed before we start", values: [true, true, true] },
+  { feature: "Time to go live", values: ["Most within a week", "Date agreed up front", "Date agreed up front"] },
+];
+
+// The Google Business Profile reviews link. Leave empty until there are reviews to show.
+export const GOOGLE_REVIEWS_URL = "";
+
+// The /how-we-work page.
+export const howWeWork = [
+  { title: "You'll always deal with Ethan", copy: "From the first call to the hundredth small change, you talk to the person doing the work." },
+  { title: "Plain English, always", copy: "We'll never ask you what a DNS record is." },
+  { title: "The price we quote is the price you pay", copy: "You'll see the full cost before we start, and it won't creep up." },
+  { title: "A reply the same day", copy: "Every enquiry gets an answer on the same working day." },
+  { title: "Changes by text", copy: "When your prices or hours change, send us a message and we'll update the site." },
+  { title: "Honest advice", copy: "If the cheaper plan does the job, we'll tell you." },
+  { title: "We stick around", copy: "Hosting, security and updates are looked after for as long as you're with us." },
+  { title: "Real work only", copy: "Every project on this site is a real business." },
 ];
 
 export const needs = [
   "New website",
   "Website + bookings",
   "Online shop",
-  "App or custom software",
+  "Custom build",
   "Changes to my current website",
   "Not sure yet",
 ];
@@ -112,7 +160,7 @@ export const work = [
     image: "/djstevedee.png",
     tag: "Events DJ · Letchworth",
     title: "Modern DJ Website",
-    copy: "A modern, conversion-focused site showcasing DJ Steve's music, events, and services. Designed to increase enquiries and drive more regular bookings.",
+    copy: "A website that sells DJ Steve Dee before he's played a note, with his mixes, past events and a straightforward way to get a date in the diary.",
     href: "https://www.djstevedee.co.uk",
     caseStudy: "/work/djstevedee",
   },
@@ -120,7 +168,7 @@ export const work = [
     image: "/hempteach.png",
     tag: "Tutor · Hertfordshire",
     title: "Tutoring Business",
-    copy: "A clean, trust-building website for a local tutor that highlights services, testimonials, and easy booking. Helping turn visitors into students.",
+    copy: "A calm, reassuring website for a Hertfordshire tutor, with clear subjects, real testimonials and an easy way to book a first lesson.",
     href: "https://www.hempteach.co.uk",
     caseStudy: "/work/hempteach",
   },
@@ -134,57 +182,59 @@ export const featuredWork: typeof work = [
     image: "/work/stacc/card.webp",
     tag: "Live music nights · Dundee",
     title: "Live Music & Ticketing Website",
-    copy: "A bold, poster-style site for STACC's live music nights, with ticket sales built right into the homepage. Showing off past nights and selling out the next one.",
+    copy: "A loud, poster-style website for STACC's live music nights in Dundee, with tickets on sale right on the homepage and the last few nights there to show what you missed.",
     href: "https://staccsessions.com",
     caseStudy: "/work/stacc",
   },
 ];
 
 // Real client quotes only. Testimonial sections stay hidden until there's at least one.
-export const testimonials: { quote: string; name: string; business: string }[] = [];
+// `caseStudy` is the slug of the matching /work page, if there is one.
+export const testimonials: { quote: string; name: string; business: string; caseStudy?: string }[] = [];
 
 export type Faq = { q: string; a: string };
 
+// Order matters: service, town and industry pages pick entries 0, 2 and 3.
 export const faqs: Faq[] = [
   {
     q: "How much does a website cost?",
-    a: "A Starter website is £99 to get going and then £39 a month, or £595 if you'd rather pay once. Booking sites start at £59 a month. Online shops and apps are quoted at a fixed price, from £2,500. You'll always know the full cost before anything starts.",
+    a: "A Starter website is £99 up front and then £39 a month, or £595 if you'd rather pay once. Booking websites start at £59 a month. Online shops and custom builds are quoted at a fixed price before any work begins.",
   },
   {
     q: "Should I pay monthly or all at once?",
-    a: "Monthly keeps the upfront cost low and includes everything: hosting, security and changes. Paying once costs more on day one but less over time, with a small monthly fee for hosting and changes. Both get you the same website.",
+    a: "Paying monthly keeps the upfront cost low and covers hosting, security and changes along the way. Paying once costs more on the day but less over the years, with a small monthly fee for hosting and changes. You get exactly the same website either way.",
   },
   {
-    q: "What's the free homepage design?",
-    a: "Before you pay anything, I'll design your homepage so you can see exactly what you're getting. If you love it, you pay the deposit and I build the rest. If not, you walk away and owe nothing.",
+    q: "Can I see a design before I pay?",
+    a: "Yes. On our website plans we design your homepage first, so you can see what you're getting. If you like it, you pay the deposit and we build the rest, and if you don't, you owe us nothing.",
   },
   {
     q: "How long does it take?",
-    a: "Most websites are live within a week of getting your details and photos. Booking sites, shops and apps take longer, and I'll give you a date before we start.",
+    a: "Most websites are live within a week of us getting your details and photos. Booking websites and custom builds take longer, and you'll have a date from us before we start.",
   },
   {
     q: "What's included in the monthly fee?",
-    a: "Hosting (keeping your site online), security, backups, and small changes whenever you need them, like new prices, photos or opening hours. Just text or email me.",
+    a: "Hosting, security and backups, plus the small changes every business needs now and then, like new prices, fresh photos or different opening hours. Send us a text or an email and we'll take care of it.",
   },
   {
     q: "Do I own my website?",
-    a: "Your web address and everything you've written or photographed is always yours. If you pay once, the whole site is yours. On a monthly plan, you can take the site with you once the first 12 months are up.",
+    a: "Your web address, your words and your photos are always yours. If you pay once, the whole website is yours too. On a monthly plan, you're free to take the site with you once the first 12 months are up.",
   },
   {
-    q: "Do I need a web address or anything technical?",
-    a: "No. I'll sort the web address, email and hosting for you, registered in your name. You don't need to know anything technical.",
+    q: "Do I need to sort anything technical?",
+    a: "Nothing at all. We set up your web address, email and hosting for you, all registered in your name.",
   },
   {
-    q: "Can you build an app for my business?",
-    a: "Yes. iPhone and Android apps, web apps, customer portals and internal tools. Tell me what you want it to do and I'll come back with a fixed price and plain-English plan.",
+    q: "Can you build an app or custom software?",
+    a: "We can. That might be an iPhone or Android app, a web app, an online shop, a customer portal or a tool that saves you hours of admin. Tell us what it needs to do and we'll come back with a fixed price and a plan you can actually read.",
   },
   {
     q: "Do you have a referral scheme?",
-    a: `Yes. Refer a business and, once they go ahead, you get ${referral.clientReward} if you're a client, or ${referral.otherReward} if you're not. They get ${referral.friendDiscount} their deposit too. There's no limit on how many businesses you can refer.`,
+    a: `We do. Introduce a business and, once they go ahead, you'll get ${referral.clientReward} if you're a client or ${referral.otherReward} if you're not, and they'll get ${referral.friendDiscount} their deposit. There's no limit on how many businesses you can refer.`,
   },
   {
     q: "I'm not in Hertfordshire. Can you still help?",
-    a: "Of course. I'm based in Hertfordshire but work with businesses across the UK, by phone, video call or WhatsApp.",
+    a: "Of course. We're based in Stevenage, but plenty of our work happens over the phone, on video calls and on WhatsApp, so it doesn't matter where in the UK you are.",
   },
 ];
 

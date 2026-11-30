@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
-import StickerBadge from "@/components/StickerBadge";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
@@ -12,7 +11,7 @@ import { ChatCircle, Gift, Handshake } from "@phosphor-icons/react/dist/ssr";
 import { PHONE_DISPLAY, PHONE_TEL, SITE_URL, WHATSAPP, businessJsonLd, referral, ogImage } from "@/lib/site";
 
 const title = "Refer a Business";
-const description = `Know a business that needs a website? Refer them to EJSCOTT Group and get ${referral.clientReward} if you're a client, or ${referral.otherReward} if you're not. They get ${referral.friendDiscount} too.`;
+const description = `Know a business that needs a website? Introduce them to EJSCOTT Group and you'll get ${referral.clientReward} if you're a client or ${referral.otherReward} if you're not, and they'll get ${referral.friendDiscount} too.`;
 
 export const metadata: Metadata = {
   title,
@@ -25,18 +24,18 @@ export const metadata: Metadata = {
 const steps = [
   {
     icon: ChatCircle,
-    title: "Tell me who",
-    copy: "Fill in the form below, or just tell them to mention your name when they get in touch.",
+    title: "Tell us who",
+    copy: "Fill in the form below, or simply ask them to mention your name when they get in touch.",
   },
   {
     icon: Handshake,
-    title: "I look after them",
-    copy: "They get a free homepage design and no pressure. I'll keep you posted.",
+    title: "We look after them",
+    copy: "We'll have a friendly chat about what they need, with no pressure to go ahead, and keep you posted along the way.",
   },
   {
     icon: Gift,
     title: "You get rewarded",
-    copy: "Once they go ahead and pay their deposit, your reward is on its way.",
+    copy: "Once they go ahead and pay their deposit, we'll message you and send your reward.",
   },
 ];
 
@@ -44,28 +43,28 @@ const rewards = [
   {
     who: "If you're a client",
     reward: referral.clientReward,
-    copy: "Your next month is on me. Pay-once clients get a free month of hosting and changes.",
+    copy: "Your next month is on us. If you paid once for your website, you get a free month of hosting and changes instead.",
     color: "bg-green",
   },
   {
     who: "If you're not a client",
     reward: referral.otherReward,
-    copy: "A thank-you by bank transfer, for anyone who sends a business my way.",
+    copy: "Paid by bank transfer as a thank-you for sending a business our way. You don't need to be a client to get it.",
     color: "bg-white",
   },
   {
     who: "For the business you refer",
     reward: referral.friendDiscount,
-    copy: "Taken off their deposit or one-off price, on top of their free homepage design.",
+    copy: "We take it off their deposit or their one-off price, whichever way they choose to pay.",
     color: "bg-white",
   },
 ];
 
 const terms = [
   "Your reward is due once the business you referred pays their deposit or first payment.",
-  "There's no limit. Refer five businesses that go ahead, get five rewards.",
-  "The business needs to mention your name when they get in touch, or you tell me first using the form.",
-  "If two people refer the same business, the first one I hear about gets the reward.",
+  "There's no limit. If five businesses you refer go ahead, you get five rewards.",
+  "The business needs to mention your name when they get in touch, or you tell us first using the form.",
+  "If two people refer the same business, the first one we hear about gets the reward.",
   "You can't refer yourself or a business you own.",
   "Rewards are a thank-you for introductions only, never for reviews.",
 ];
@@ -77,15 +76,15 @@ const referralFaqs = [
   },
   {
     q: "Will you pester the business I refer?",
-    a: "No. I'll only get in touch if you've given me their details with their OK. Otherwise I'll wait for them to contact me.",
+    a: "No. We only contact them if you've given us their details with their OK. Otherwise we wait for them to get in touch, and nobody gets a sales call out of the blue.",
   },
   {
     q: "What kind of businesses can I refer?",
-    a: "Any business that needs a website, online booking, an online shop or an app: salons, barbers, trades, cafés, tutors, start-ups, anyone.",
+    a: "Any business that needs a website, online booking, an online shop or an app. That covers the salon and the plumber just as much as the café, the tutor or a friend with an idea for an app.",
   },
   {
     q: "When do I get my reward?",
-    a: "As soon as they pay their deposit or first payment. I'll message you to let you know it's on its way.",
+    a: "As soon as they pay their deposit or first payment. We'll message you to say it's on its way.",
   },
 ];
 
@@ -113,15 +112,8 @@ export default function ReferPage() {
             { name: "Home", href: "/" },
             { name: "Refer a business", href: "/refer" },
           ]}
-          title={
-            <>
-              Refer a business,{" "}
-              <StickerBadge color="green" rotate={-2}>
-                get rewarded
-              </StickerBadge>
-            </>
-          }
-          lead={`Know a business that needs a website? Introduce them to me. Once they go ahead, you get ${referral.clientReward} if you're a client, or ${referral.otherReward} if you're not, and they get ${referral.friendDiscount}.`}
+          title="Refer a business, get rewarded"
+          lead="If you know a business that's still getting by on a Facebook page, or a website nobody has touched in years, put them in touch with us. When they go ahead, you both get something for it."
           checks={["No limit on referrals", "Anyone can refer", "No pressure on the business"]}
           cta={{ href: "#refer-form", label: "Refer a business" }}
           secondary={{ href: "#how-it-works", label: "How it works" }}
@@ -161,7 +153,7 @@ export default function ReferPage() {
                 How it works
               </p>
               <h2 className="mt-4 max-w-[26ch] font-display text-4xl font-semibold tracking-tighter md:text-5xl">
-                Three steps. No catch.
+                Three steps, and nothing for you to chase.
               </h2>
             </Reveal>
 
@@ -203,12 +195,12 @@ export default function ReferPage() {
                 Refer a business
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold tracking-tighter md:text-6xl">
-                Who should I talk to?
+                Who should we talk to?
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-ink/70">
-                Tell me who you&apos;re referring. Only share their details if
-                they&apos;re happy for me to get in touch. Otherwise, just tell
-                them to mention your name.
+                Only share their details if they&apos;re happy for us to get in
+                touch. If you&apos;re not sure, ask them to mention your name
+                when they contact us instead.
               </p>
             </Reveal>
 
@@ -217,13 +209,13 @@ export default function ReferPage() {
             </Reveal>
 
             <p className="mt-8 text-sm text-ink/60">
-              Rather tell me directly? Call{" "}
+              Rather tell us directly? Call{" "}
               <a href={PHONE_TEL} className="font-semibold text-blue hover:underline">
                 {PHONE_DISPLAY}
               </a>{" "}
               or{" "}
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold text-blue hover:underline">
-                message me on WhatsApp
+                message us on WhatsApp
               </a>
               .
             </p>

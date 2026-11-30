@@ -137,7 +137,7 @@ export default function MobileMenu({
                     onClick={close}
                     className="sticker-sm inline-flex items-center justify-center gap-2 rounded-full bg-blue px-6 py-3.5 font-semibold text-white active:translate-y-0.5 active:shadow-none"
                   >
-                    Get a free design
+                    Get a quote
                     <ArrowRight weight="bold" />
                   </a>
                   {/* Phones already have these in the fixed bottom bar (MobileContactBar). */}

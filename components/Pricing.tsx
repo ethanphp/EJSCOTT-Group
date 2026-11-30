@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
-import { plans, promises, type Billing } from "@/lib/site";
+import GuaranteeBadge from "@/components/GuaranteeBadge";
+import { ArrowRight, Check, Minus } from "@phosphor-icons/react/dist/ssr";
+import { CARE_FROM, comparison, planIncludes, plans, promises, type Billing } from "@/lib/site";
 
 export const CHOOSE_NEED_EVENT = "ejscott:choose-need";
 
@@ -11,35 +13,18 @@ export function chooseNeed(need: string) {
   window.dispatchEvent(new CustomEvent(CHOOSE_NEED_EVENT, { detail: need }));
 }
 
-export default function Pricing({
-  heading = "Clear prices. No surprises.",
-  intro = "Spread the cost with a small deposit and a monthly fee, or pay once and own it outright. Either way, you see your free homepage design before you pay a penny.",
-  highlight,
-}: {
-  heading?: string;
-  intro?: string;
-  highlight?: string;
-}) {
+/** The plans, toggle and comparison table. Only used on /pricing, under its SimpleHero. */
+export default function Pricing({ highlight }: { highlight?: string }) {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   return (
-    <section id="pricing" className="border-b-[2.5px] border-ink px-5 py-24 md:px-10 md:py-32">
+    <section id="pricing" aria-label="Plans" className="border-b-[2.5px] border-ink px-5 pt-8 pb-24 md:px-10 md:pb-32">
       <div className="mx-auto max-w-[1400px]">
-        <Reveal>
-          <p className="font-display text-sm font-semibold uppercase tracking-widest text-blue">
-            Pricing
-          </p>
-          <h2 className="mt-4 max-w-[26ch] font-display text-4xl font-semibold tracking-tighter md:text-5xl">
-            {heading}
-          </h2>
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink/70">{intro}</p>
-        </Reveal>
-
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="flex justify-center">
           <div
             role="group"
             aria-label="Payment option"
-            className="sticker-sm mt-10 inline-flex rounded-full bg-white p-1"
+            className="sticker-sm inline-flex rounded-full bg-white p-1"
           >
             {(
               [
@@ -104,7 +89,7 @@ export default function Pricing({
                       featured ? "bg-ink text-cream" : "bg-blue text-white"
                     }`}
                   >
-                    {p.need === "App or custom software" ? "Get a fixed quote" : "Start with a free design"}
+                    Get a quote
                     <ArrowRight weight="bold" />
                   </a>
                 </div>
@@ -114,6 +99,57 @@ export default function Pricing({
         </div>
 
         <Reveal delay={0.1}>
+          <p className="mt-10 text-center font-display text-lg font-semibold tracking-tight">
+            {planIncludes}
+          </p>
+
+          <div className="sticker mt-14 rounded-3xl bg-white p-6 md:p-8">
+            <h3 className="font-display text-2xl font-semibold tracking-tight">Compare plans</h3>
+            <div className="mt-6 overflow-x-auto">
+              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                <caption className="sr-only">What each plan includes</caption>
+                <thead>
+                  <tr className="border-b-2 border-ink">
+                    <th scope="col" className="py-3 pr-4 font-semibold">
+                      <span className="sr-only">Feature</span>
+                    </th>
+                    {plans.map((p) => (
+                      <th key={p.name} scope="col" className="px-4 py-3 font-display text-base font-semibold tracking-tight">
+                        {p.name}
+                        <span className="block text-sm font-medium text-ink/60">
+                          {p.price[billing].headline}
+                          {p.price[billing].unit && ` ${p.price[billing].unit}`}
+                        </span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.map((row) => (
+                    <tr key={row.feature} className="border-b border-ink/10 last:border-0">
+                      <th scope="row" className="py-3 pr-4 font-medium">
+                        {row.feature}
+                      </th>
+                      {row.values.map((v, i) => (
+                        <td key={plans[i].name} className="px-4 py-3 text-ink/70">
+                          {v === true ? (
+                            <Check weight="bold" className="text-green-deep" aria-label="Included" />
+                          ) : v === false ? (
+                            <Minus weight="bold" className="text-ink/30" aria-label="Not included" />
+                          ) : (
+                            v
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <GuaranteeBadge className="mt-8 md:max-w-[640px]" />
+
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((promise) => (
               <li key={promise} className="flex items-center gap-3 font-medium">
@@ -125,15 +161,16 @@ export default function Pricing({
             ))}
           </ul>
           <p className="mt-10 text-ink/70">
-            Already have a website? I can take over the hosting, fix it up or
-            give it a fresh look. Care plans from £15/month.{" "}
-            <a
-              href="#contact"
-              onClick={() => chooseNeed("Changes to my current website")}
+            Already have a website that needs looking after? Care plans start at {CARE_FROM}.{" "}
+            <Link
+              href="/switch"
               className="font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-blue"
             >
-              Ask me about it
-            </a>
+              Switch to us
+            </Link>
+          </p>
+          <p className="mt-3 text-sm text-ink/60">
+            On our website plans, you&apos;ll see your homepage design before you pay anything.
           </p>
         </Reveal>
       </div>

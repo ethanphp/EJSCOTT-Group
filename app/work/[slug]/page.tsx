@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!study) return {};
 
   const title = `${study.client}: Our Work`;
-  const description = `${study.summary} Designed, built and looked after by EJSCOTT Group.`;
+  const description = study.summary;
   const url = `/work/${study.slug}`;
 
   return {
@@ -250,7 +250,7 @@ export default async function CaseStudyPage({ params }: Props) {
           heading={study.contact?.heading ?? "Want a site like this?"}
           intro={
             study.contact?.intro ??
-            "Tell me a bit about your business. I'll get back to you with a clear price and a free homepage design to look at. No payment until you're happy."
+            "Tell us about your business and we'll reply the same working day."
           }
           defaultNeed={study.contact?.need}
           source={`/work/${study.slug}`}

@@ -35,49 +35,49 @@ export const caseStudies: CaseStudy[] = [
     slug: "stacc",
     client: "STACC Sessions",
     tag: "Live music nights · Dundee",
-    title: "A website that sells out live music nights.",
+    title: "A website that sells the tickets for STACC's live music nights.",
     summary:
-      "A bold, poster-style website for STACC's live music nights in Dundee and St Andrews, with ticket sales built right into the homepage.",
+      "STACC Sessions puts on live music nights in Dundee and St Andrews. We built them a website that looks like one of their gig posters and sells tickets straight from the homepage.",
     url: "https://staccsessions.com",
     domain: "staccsessions.com",
     card: "/work/stacc/card.webp",
     location: "Dundee and St Andrews, Scotland",
     services: ["Website design", "Ticket sales", "Hosting and changes"],
     brief: [
-      "STACC puts on small, curated live music nights. It started in student bars in St Andrews and has grown into Dundee, with plans to go further.",
-      "They needed one place that does it all: sells tickets, shows off past nights, finds new artists and helps them grow the team. And it had to look like a STACC night, not a template.",
+      "STACC puts on small, carefully chosen live music nights. It started in student bars in St Andrews, has grown into Dundee and has plans to go further.",
+      "They wanted one place that sells the tickets, shows off past nights, brings in new artists and helps them recruit. It also had to look like a STACC night rather than a template, because the people buying tickets can tell the difference.",
     ],
     headings: {
       brief: "What STACC needed.",
       screens: "Every section has a job.",
       mobile: "Made for the phone in your pocket.",
       mobileIntro:
-        "Most people find a night and buy a ticket on their phone, so every section works just as well on a small screen.",
+        "Most people hear about a night in a group chat and buy their ticket on the same phone, so every section works just as well on a small screen.",
     },
     built: [
       {
         title: "A design that feels like the nights",
-        copy: "Black, cream and STACC yellow, big poster-style headlines and real photos from past nights. It looks like a gig flyer, because that's what it's selling.",
+        copy: "The site uses STACC's black, cream and yellow, with big poster-style headlines and real photos from past nights. It looks like a gig flyer, because a gig flyer is what it's there to be.",
       },
       {
         title: "Tickets on the homepage",
-        copy: "The ticket box checks what's on sale, shows how many tickets are left, and takes student codes. Tickets arrive by email with a QR code for the door.",
+        copy: "The ticket box knows what's on sale, shows how many tickets are left and accepts student codes. Tickets arrive by email with a QR code to show at the door.",
       },
       {
-        title: "Handles the rush",
-        copy: "When lots of people buy at once, buyers join a queue and their tickets are held while they pay. Nobody loses out halfway through checkout.",
+        title: "Ready for the rush",
+        copy: "When a new date drops and everyone buys at once, buyers join a queue and their tickets are held while they pay, so nobody loses out halfway through checkout.",
       },
       {
         title: "Useful between nights",
-        copy: "When nothing's on sale, the page sends people to STACC's WhatsApp group, so they hear about the next date first.",
+        copy: "When nothing's on sale, the page points people to STACC's WhatsApp group, so they're the first to hear about the next date.",
       },
       {
         title: "A way in for artists",
-        copy: "A clear \"Want to play?\" section tells artists, DJs and bands exactly what to send. No press kit needed.",
+        copy: "A clear \"Want to play?\" section tells artists, DJs and bands exactly what to send, and nobody needs a press kit to get noticed.",
       },
       {
         title: "Room to grow",
-        copy: "A full job listing for STACC's student creative role, and answers to the questions people ask before a night: ID, refunds and lost tickets.",
+        copy: "There's a full job listing for STACC's student creative role, plus answers to what people ask before a night, like whether they need ID and what happens if they lose a ticket.",
       },
     ],
     desktop: [
@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/work/stacc/desktop-photos.webp",
         alt: "STACC photo gallery titled \"Shot on the night\" showing crowds and performers",
-        caption: "A gallery of real photos from past nights.",
+        caption: "Real photos from past nights, so newcomers can see what they're in for.",
       },
       {
         src: "/work/stacc/desktop-play.webp",
@@ -109,7 +109,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/work/stacc/desktop-faq.webp",
         alt: "STACC frequently asked questions titled \"Before you come\"",
-        caption: "Answers to the questions people ask before a night.",
+        caption: "The questions people ask before a night, answered before they need to ask.",
       },
     ],
     mobile: [
@@ -139,17 +139,17 @@ export const caseStudies: CaseStudy[] = [
     slug: "hempteach",
     client: "hempTEACH",
     tag: "Online tutoring · KS3 & KS4",
-    title: "A tutoring website that turns parents into sign-ups.",
+    title: "A tutoring website that answers parents' questions and signs them up.",
     summary:
-      "A bright, friendly website for a family-run online tutoring company, where parents can see the subjects, compare prices and sign up in one place.",
+      "hempTEACH runs live online classes for KS3 and KS4 students. We built a bright, friendly website where parents can see the subjects, compare prices and sign up without picking up the phone.",
     url: "https://www.hempteach.co.uk",
     domain: "hempteach.co.uk",
     card: "/work/hempteach/card.webp",
     location: "Online, across the UK",
     services: ["Website design", "Online sign-up and payments", "Hosting and changes"],
     brief: [
-      "hempTEACH is a family-run tutoring company. Two qualified teachers run live online classes in English, Maths and Science for KS3 and KS4, plus weekly wellbeing sessions.",
-      "Most of their families home educate, and many come to them after a hard time at school. The site needed to feel warm and fun, answer parents' questions, and make signing up easy.",
+      "hempTEACH is a family-run tutoring company. Two qualified teachers run live online classes in English, Maths and Science for KS3 and KS4, along with weekly wellbeing sessions.",
+      "Most of their families home educate, and many come to them after a hard time at school. The site needed to feel warm and fun, answer the questions parents worry about and make signing up easy.",
     ],
     headings: {
       brief: "What hempTEACH needed.",
@@ -161,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
     built: [
       {
         title: "Fun, not stuffy",
-        copy: "A dark background covered in hand-drawn science and maths doodles, with bright purple and lime buttons. It feels like their lessons: lively, not like a school prospectus.",
+        copy: "The dark background is covered in hand-drawn science and maths doodles, and the buttons are bright purple and lime. It feels like their lessons, which is to say nothing like a school prospectus.",
       },
       {
         title: "Meet the teachers",
@@ -169,7 +169,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Prices you can compare",
-        copy: "Clear monthly prices for one, two or three subjects, with a switch between Key Stage 3 and Key Stage 4. No \"call us for a quote\".",
+        copy: "Monthly prices for one, two or three subjects sit side by side, with a switch between Key Stage 3 and Key Stage 4, so nobody has to ring for a quote.",
       },
       {
         title: "Sign up and pay online",
@@ -177,23 +177,23 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Parents doing the talking",
-        copy: "A slider of real reviews from parents, because other families' words do more than anything a business says about itself.",
+        copy: "Real reviews from parents run in a slider, because other families' words count for more than anything a business says about itself.",
       },
       {
         title: "Everything in one place",
-        copy: "Subjects, term dates, the timetable, FAQs, their charity partnership and their sponsorship of a local youth football team.",
+        copy: "Subjects, term dates, the timetable and FAQs are all on the site, along with their charity partnership and their sponsorship of a local youth football team.",
       },
     ],
     desktop: [
       {
         src: "/work/hempteach/desktop-hero.webp",
         alt: "hempTEACH homepage with the headline \"Excellence in Science, Maths & English Tutoring\" over hand-drawn science doodles",
-        caption: "The homepage, with two clear next steps: explore the subjects or join.",
+        caption: "The homepage gives parents two clear next steps, exploring the subjects or joining.",
       },
       {
         src: "/work/hempteach/desktop-pricing.webp",
         alt: "hempTEACH tutoring packages table with monthly prices for Key Stage 3",
-        caption: "Monthly prices side by side, with a switch between Key Stage 3 and 4.",
+        caption: "Monthly prices sit side by side, with a switch between Key Stage 3 and 4.",
       },
       {
         src: "/work/hempteach/desktop-about.webp",
@@ -203,12 +203,12 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/work/hempteach/desktop-subjects.webp",
         alt: "hempTEACH subjects section with cards for English, Mathematics, Science and Wellbeing",
-        caption: "One card per subject, each leading to the prices.",
+        caption: "Each subject has its own card, and every card leads to the prices.",
       },
       {
         src: "/work/hempteach/desktop-testimonials.webp",
         alt: "hempTEACH student success stories slider with reviews from parents",
-        caption: "Real reviews from parents, in a slider.",
+        caption: "Reviews from real parents, placed where new parents will see them.",
       },
       {
         src: "/work/hempteach/desktop-charity.webp",
@@ -243,9 +243,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "djstevedee",
     client: "DJ Steve Dee",
     tag: "Events DJ · Letchworth",
-    title: "A DJ website that books more parties.",
+    title: "A DJ website built to bring in quote requests.",
     summary:
-      "A bold website for a wedding and events DJ with over 25 years' experience, built to show off his setup and turn visitors into quote requests.",
+      "Steve Dee has been DJing weddings and events for over 25 years. We built him a bold website that shows off his nights and makes it easy for anyone planning an event to ask for a quote.",
     url: "https://www.djstevedee.co.uk",
     domain: "djstevedee.co.uk",
     card: "/work/djstevedee/card.webp",
@@ -253,7 +253,7 @@ export const caseStudies: CaseStudy[] = [
     services: ["Website design", "Quote request form", "Hosting and changes"],
     brief: [
       "Steve has been DJing for over 25 years, from London's top hotels to weddings, proms and children's parties across Hertfordshire, Bedfordshire and North London.",
-      "His setup and his reviews speak for themselves. He needed a website that shows them off and makes it easy for people planning an event to ask for a quote.",
+      "His setup and his reviews speak for themselves, so the website's job was to show them off and make it easy for anyone planning an event to ask him for a quote.",
     ],
     headings: {
       brief: "What Steve needed.",
@@ -268,11 +268,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "A page for weddings",
-        copy: "His favourite events get their own page, with a slideshow of real wedding photos and reviews from couples.",
+        copy: "Weddings are Steve's favourite events, so they get a page of their own, with a slideshow of real wedding photos and reviews from couples.",
       },
       {
         title: "A gallery of real nights",
-        copy: "Photos from recent events, sorted into weddings, parties and DJ setups. Tap any photo to see it full size.",
+        copy: "Photos from recent events are sorted into weddings, parties and DJ setups, and any photo opens full size with a tap.",
       },
       {
         title: "Quotes with the right details",
@@ -280,11 +280,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Every kind of event",
-        copy: "Weddings, proms, children's parties, corporate events and more, listed clearly so people know Steve does their kind of night.",
+        copy: "Weddings, proms, children's parties and corporate events are all listed clearly, so people can see straight away that Steve does their kind of night.",
       },
       {
         title: "Easy to get hold of",
-        copy: "Phone and email in the header on every page, plus a WhatsApp button for people who'd rather message.",
+        copy: "Phone and email sit in the header on every page, with a WhatsApp button for people who'd rather message.",
       },
     ],
     desktop: [
@@ -296,12 +296,12 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/work/djstevedee/desktop-gallery.webp",
         alt: "DJ Steve Dee gallery with filters for weddings, parties and DJ setups above a grid of event photos",
-        caption: "A gallery of photos from real events, sorted by type.",
+        caption: "Photos from real events, sorted by type so a couple can go straight to the weddings.",
       },
       {
         src: "/work/djstevedee/desktop-shows.webp",
         alt: "DJ Steve Dee \"The Pro DJ Show\" page with his lit-up DJ booth behind the headline",
-        caption: "A page for the full professional DJ show.",
+        caption: "The full professional DJ show gets a page of its own.",
       },
       {
         src: "/work/djstevedee/desktop-about.webp",
@@ -333,7 +333,7 @@ export const caseStudies: CaseStudy[] = [
     tag: "Custom software · Ticketing platform",
     title: "A ticketing platform built for sell-out nights.",
     summary:
-      "A full ticketing platform for promoters, club nights, societies and venues, with branded checkout, a queue for busy on-sales, wallet tickets and a door app.",
+      "EventTickets is a ticketing platform for promoters and venues. It gives them a checkout in their own branding, a queue for busy on-sales, tickets that live in a phone's wallet and an app for scanning at the door.",
     url: "https://www.eventtickets.dev",
     domain: "eventtickets.dev",
     card: "/work/eventtickets/card.webp",
@@ -342,7 +342,7 @@ export const caseStudies: CaseStudy[] = [
     brief: [
       "Small promoters and student nights sell out fast. A new date lands in a group chat, everyone taps the link at once, and an ordinary ticket page can crash or sell the same ticket twice.",
       "Most ticket sites also put their own name first and show buyers other people's events. EventTickets keeps the organiser's name on every ticket, holds up when a night sells out, and makes the door simple.",
-      "It's already in use. STACC Sessions run every ticket, queue and door scan for their nights through it.",
+      "It's already in use, too. STACC Sessions run every ticket, queue and door scan for their nights through it.",
     ],
     headings: {
       brief: "What it had to solve.",
@@ -356,8 +356,8 @@ export const caseStudies: CaseStudy[] = [
     contact: {
       heading: "Got an idea for an app?",
       intro:
-        "Tell me what you want it to do. I'll come back with a fixed price and a plain-English plan before any work starts.",
-      need: "App or custom software",
+        "Tell us what it should do. We'll come back with a fixed price and a plain-English plan before any work starts.",
+      need: "Custom build",
     },
     built: [
       {
