@@ -29,8 +29,8 @@ export default function WorkGrid({
 
         <div className="mt-16 grid gap-8 md:grid-cols-2">
           {items.map((w, i) => (
-            <Reveal key={w.title} delay={i * 0.12}>
-              <div className="group overflow-hidden rounded-3xl border-2 border-cream/15 transition-colors hover:border-green">
+            <Reveal key={w.title} delay={i * 0.12} className="h-full">
+              <div className="group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-cream/15 transition-colors hover:border-green">
                 <div className="aspect-video overflow-hidden border-b-2 border-cream/15 bg-cream/5">
                   <Image
                     src={w.image}
@@ -40,11 +40,11 @@ export default function WorkGrid({
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-8">
+                <div className="flex flex-1 flex-col p-8">
                   <div className="text-xs font-bold uppercase tracking-[0.2em] text-green">{w.tag}</div>
                   <h3 className="mt-2 font-display text-xl font-semibold">{w.title}</h3>
                   <p className="mt-3 leading-relaxed text-cream/60">{w.copy}</p>
-                  <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
                     <a
                       href={w.href}
                       target="_blank"
