@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, LockSimple } from "@phosphor-icons/react/dist/ssr";
 import { caseStudies } from "@/lib/work";
+import Bow from "@/components/Bow";
+import GiftTag from "@/components/GiftTag";
 
 // Real builds only: every slide is a live client site, taken from the case studies.
 const slides = caseStudies.map((c) => ({
@@ -19,7 +21,8 @@ const slides = caseStudies.map((c) => ({
 
 const INTERVAL = 4500;
 
-export default function HeroShowcase() {
+/** `festive` wraps the showcase like a present while a seasonal offer runs (lib/offer.ts). */
+export default function HeroShowcase({ festive }: { festive?: { sticker: string; tag: string } }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -74,6 +77,16 @@ export default function HeroShowcase() {
                 className={`object-cover object-top ${fade} ${i === active ? "opacity-100" : "opacity-0"}`}
               />
             ))}
+            {festive && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <span className="absolute inset-y-0 left-[62%] w-9 border-x-[2.5px] border-ink bg-blue" />
+                <span className="absolute inset-x-0 top-[40%] h-9 border-y-[2.5px] border-ink bg-blue" />
+                <Bow className="absolute top-[40%] left-[62%] w-32 -translate-x-[46px] -translate-y-[33px]" />
+                <GiftTag string className="absolute bottom-[12%] left-[10%] -rotate-[5deg] text-lg">
+                  {festive.tag}
+                </GiftTag>
+              </div>
+            )}
           </div>
         </Link>
 
@@ -96,7 +109,7 @@ export default function HeroShowcase() {
 
         {/* Turnaround sticker */}
         <div className="sticker-sm absolute -left-6 -top-6 rotate-[-5deg] rounded-2xl bg-blue px-5 py-3 font-display text-sm font-semibold text-white">
-          Most sites live in a week
+          {festive ? festive.sticker : "Most sites live in a week"}
         </div>
       </div>
 

@@ -14,6 +14,8 @@ import JsonLd from "@/components/JsonLd";
 import { LinkChips } from "@/components/PageHero";
 import AdviceBand from "@/components/AdviceBand";
 import ServiceIcon from "@/components/ServiceIcon";
+import OfferSection from "@/components/OfferSection";
+import { offer, offerActive, offerSticker } from "@/lib/offer";
 import Link from "next/link";
 import {
   CalendarCheck,
@@ -47,6 +49,10 @@ const included = [
 const homeServices = services.filter((s) => s.slug !== "custom-built");
 
 export default function EJScottLanding() {
+  // The December offer (lib/offer.ts). The page re-renders every 15 minutes, so it
+  // switches on and off by itself.
+  const festive = offerActive();
+
   return (
     <>
       <JsonLd
@@ -88,8 +94,9 @@ export default function EJScottLanding() {
 
                 <div>
                   <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-ink/70 md:text-xl">
-                    We build websites for small businesses, then stick around
-                    to keep them running.
+                    {festive
+                      ? `Start the new year with a website that works for you. Book before ${offer.endsLabel} and there's no deposit to pay.`
+                      : "We build websites for small businesses, then stick around to keep them running."}
                   </p>
                 </div>
 
@@ -111,7 +118,7 @@ export default function EJScottLanding() {
                   </div>
                   <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink/70">
                     <li className="flex items-center gap-1.5">
-                      <Check weight="bold" className="text-green-deep" /> From £39/month
+                      <Check weight="bold" className="text-green-deep" /> {festive ? "£0 deposit in December" : "From £39/month"}
                     </li>
                     <li className="flex items-center gap-1.5">
                       <Check weight="bold" className="text-green-deep" /> Fixed prices
@@ -124,7 +131,7 @@ export default function EJScottLanding() {
               </div>
 
               <Reveal delay={0.2} y={0} className="relative hidden md:block">
-                <HeroShowcase />
+                <HeroShowcase festive={festive ? { sticker: offerSticker(), tag: "£0 deposit until 31 Dec" } : undefined} />
               </Reveal>
             </div>
           </div>
@@ -170,6 +177,8 @@ export default function EJScottLanding() {
             </div>
           </div>
         </section>
+
+        {festive && <OfferSection />}
 
         <WorkGrid items={featuredWork} />
 
@@ -288,7 +297,7 @@ export default function EJScottLanding() {
           </div>
         </section>
 
-        <ReferralBanner />
+        {!festive && <ReferralBanner />}
 
         {/* FAQ */}
         <section id="faq" className="border-b-[2.5px] border-ink bg-paper px-5 py-24 md:px-10 md:py-32">

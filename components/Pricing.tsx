@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import GuaranteeBadge from "@/components/GuaranteeBadge";
+import GiftTag from "@/components/GiftTag";
+import { offer, offerPlans } from "@/lib/offer";
 import { ArrowRight, Check, Minus } from "@phosphor-icons/react/dist/ssr";
 import { CARE_FROM, comparison, planIncludes, plans, promises, type Billing } from "@/lib/site";
 
@@ -14,12 +16,30 @@ export function chooseNeed(need: string) {
 }
 
 /** The plans, toggle and comparison table. Only used on /pricing, under its SimpleHero. */
-export default function Pricing({ highlight }: { highlight?: string }) {
+export default function Pricing({ highlight, offerOn = false }: { highlight?: string; offerOn?: boolean }) {
   const [billing, setBilling] = useState<Billing>("monthly");
+  // The December offer, passed in by the page so server and browser agree (lib/offer.ts).
+  const deal = (need: string) => (offerOn ? offerPlans[need as keyof typeof offerPlans] : undefined);
+  const headline = (p: (typeof plans)[number]) => {
+    const d = deal(p.need);
+    return billing === "once" && d?.onceHeadline ? d.onceHeadline : p.price[billing].headline;
+  };
 
   return (
     <section id="pricing" aria-label="Plans" className="border-b-[2.5px] border-ink px-5 pt-8 pb-24 md:px-10 md:pb-32">
       <div className="mx-auto max-w-[1400px]">
+        {offerOn && (
+          <Reveal className="mb-10 flex flex-wrap items-center justify-center gap-4 text-center text-lg">
+            <GiftTag>December offer</GiftTag>
+            <span>
+              {`Book by ${offer.endsLabel}: `}
+              <b>no deposit</b>
+              {" on monthly plans, or "}
+              <b>save up to £150</b>
+              {" if you pay once."}
+            </span>
+          </Reveal>
+        )}
         <Reveal delay={0.1} className="flex justify-center">
           <div
             role="group"
@@ -51,6 +71,7 @@ export default function Pricing({ highlight }: { highlight?: string }) {
           {plans.map((p, i) => {
             const price = p.price[billing];
             const featured = highlight ? p.need === highlight : p.featured;
+            const d = deal(p.need);
             return (
               <Reveal key={p.name} delay={i * 0.12}>
                 <div
@@ -63,17 +84,35 @@ export default function Pricing({ highlight }: { highlight?: string }) {
                       {highlight ? "Best fit for you" : "Most popular"}
                     </span>
                   )}
+                  {d && (
+                    <GiftTag color="blue" className="absolute -top-5 left-6 -rotate-[3deg] text-sm">
+                      {d.tag}
+                    </GiftTag>
+                  )}
                   <h3 className="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
                   <p className="mt-2 text-sm text-ink/70">{p.audience}</p>
                   <p className="mt-6 font-display text-5xl font-semibold tracking-tighter">
-                    {price.headline}
+                    {billing === "once" && d?.onceWas && (
+                      <span className="mr-3 text-2xl text-ink/40 line-through decoration-2">{d.onceWas}</span>
+                    )}
+                    {headline(p)}
                     {price.unit && (
                       <span className="ml-1 text-base font-medium tracking-normal text-ink/60">
                         {price.unit}
                       </span>
                     )}
                   </p>
-                  <p className="mt-2 text-sm text-ink/70">{price.detail}</p>
+                  <p className="mt-2 text-sm text-ink/70">
+                    {billing === "monthly" && d?.monthlyDetail ? (
+                      <>
+                        <span className="mr-2 line-through">{d.monthlyWas}</span>
+                        <b className="text-ink">{d.monthlyDetail}</b>
+                      </>
+                    ) : (
+                      price.detail
+                    )}
+                    {d?.note && <b className="block pt-1 text-ink">{d.note}</b>}
+                  </p>
                   <ul className="mt-8 flex-1 space-y-3">
                     {p.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5">
@@ -117,7 +156,7 @@ export default function Pricing({ highlight }: { highlight?: string }) {
                       <th key={p.name} scope="col" className="px-4 py-3 font-display text-base font-semibold tracking-tight">
                         {p.name}
                         <span className="block text-sm font-medium text-ink/60">
-                          {p.price[billing].headline}
+                          {headline(p)}
                           {p.price[billing].unit && ` ${p.price[billing].unit}`}
                         </span>
                       </th>

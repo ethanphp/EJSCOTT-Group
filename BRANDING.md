@@ -197,6 +197,10 @@ don't restyle copies.
 | `AdviceBand` | Paper band after pricing: "Not sure which is right for you?" with Call, WhatsApp and a form link |
 | `GuaranteeBadge` | White sticker card with a tilted green seal: the fixed-price promise (`guarantee` in `lib/site.ts`). Under pricing and the contact form |
 | `ServiceIcon` | The Phosphor icon for each service slug |
+| `GiftTag` | Seasonal only. A sticker cut like a gift tag (punched hole, optional string) for offer labels |
+| `Bow` | Seasonal only. Blue ribbon bow with a green knot; wraps the homepage showcase during an offer |
+| `OfferBar` | Seasonal only. Ink announcement bar above the header while an offer runs |
+| `OfferSection` | Seasonal only. Blue homepage section explaining the offer, with the small print; replaces the referral banner while it runs |
 
 **Buttons**
 
@@ -325,6 +329,11 @@ one sentence.
 - **Main CTA:** "Get a quote". Pricing lives on its own page, `/pricing`; other pages
   link to it rather than repeating the plans.
 - **Turnaround:** "Most websites are live within a week." Never promise "today".
+- **Seasonal offers** live in `lib/offer.ts`: dates, per-plan deals and the small print.
+  Everything switches on and off by date (pages re-render every 15 minutes), so
+  nothing needs touching on the day. Festive styling is gift tags, a ribbon and a bow
+  in our own colours: no red, no snowflakes. Set `OFFER_PREVIEW=1` on the dev server
+  to see an offer before it starts.
 - **Custom builds stay off the homepage.** The £2,500 tier is for people who go
   looking for it: services, pricing, and the relevant industry pages.
 - **Prices** (source of truth: `plans`, `faqs` and `referral` in `lib/site.ts`):

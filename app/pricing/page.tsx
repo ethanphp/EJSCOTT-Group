@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import MobileContactBar from "@/components/MobileContactBar";
 import SimpleHero from "@/components/SimpleHero";
 import Pricing from "@/components/Pricing";
+import { offerActive } from "@/lib/offer";
 import AdviceBand from "@/components/AdviceBand";
 import FaqList, { faqJsonLd } from "@/components/FaqList";
 import ContactSection from "@/components/ContactSection";
@@ -49,7 +50,7 @@ export default function PricingPage() {
           lead="Pay monthly or pay once. Either way, the price you see is the price you pay."
         />
 
-        <Pricing />
+        <Pricing offerOn={offerActive()} />
 
         <AdviceBand />
 

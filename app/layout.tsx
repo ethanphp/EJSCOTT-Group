@@ -21,6 +21,10 @@ const body = localFont({
   display: "swap",
 });
 
+// Re-render every page at least every 15 minutes, so date-based content (the December
+// offer in lib/offer.ts) switches on and off without a redeploy.
+export const revalidate = 900;
+
 export const metadata: Metadata = {
   title: {
     default: "EJSCOTT Group | Websites, Apps & Digital Builds",

@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { cleanFields, clean, contactProblem, isEmail, readJson, sendConfirmation, sendLead } from "@/lib/leads";
 import { cleanPage, markLeadEmailed, saveLead, track } from "@/lib/store";
+import { offer, offerActive } from "@/lib/offer";
 
 const LIMITS = {
   name: 100,
@@ -38,6 +39,8 @@ export async function POST(req: Request) {
   }
 
   const page = cleanPage(fields.source);
+  // Enquiries made while the December offer runs are tagged, so we can count them later.
+  const duringOffer = offerActive();
   const rows: [string, string][] = [
     ["Name", fields.name],
     ["Business", fields.business],
@@ -46,6 +49,7 @@ export async function POST(req: Request) {
     ["Message", fields.message || "—"],
     ["Referred by", fields.referredBy || "—"],
     ["Sent from", page],
+    ...(duringOffer ? ([["Offer", offer.name]] as [string, string][]) : []),
   ];
 
   // Save first, so the lead is kept even if the email doesn't go.
@@ -53,7 +57,7 @@ export async function POST(req: Request) {
 
   const sent = await sendLead({
     heading: "New lead",
-    subject: `New lead: ${fields.business}${fields.need ? ` (${fields.need})` : ""}${
+    subject: `${duringOffer ? "[December offer] " : ""}New lead: ${fields.business}${fields.need ? ` (${fields.need})` : ""}${
       fields.referredBy ? ` · referred by ${fields.referredBy}` : ""
     }`,
     rows,
@@ -67,7 +71,14 @@ export async function POST(req: Request) {
       leadId ? markLeadEmailed(leadId, sent) : null,
       track(kept ? "form_sent" : "form_failed", page),
       kept && isEmail(fields.contact)
-        ? sendConfirmation({ to: fields.contact, name: fields.name, business: fields.business })
+        ? sendConfirmation({
+            to: fields.contact,
+            name: fields.name,
+            business: fields.business,
+            offerNote: duringOffer
+              ? `You got in touch during our ${offer.name}, so if you book a new website by ${offer.endsLabel}, there's no deposit to pay.`
+              : undefined,
+          })
         : null,
     ]);
   });

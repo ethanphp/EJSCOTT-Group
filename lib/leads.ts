@@ -68,10 +68,13 @@ export async function sendConfirmation({
   to,
   name,
   business,
+  offerNote,
 }: {
   to: string;
   name: string;
   business: string;
+  /** A line about a running offer (lib/offer.ts), if the enquiry came in during one. */
+  offerNote?: string;
 }) {
   // Without SMTP set up, mail to customers can't be sent (see lib/mailer.ts).
   if (!canEmailCustomers()) return false;
@@ -82,6 +85,7 @@ export async function sendConfirmation({
     `Thanks for getting in touch about ${business}. Your message has come straight to me.`,
     "",
     "I reply to every enquiry the same working day. I'll be in touch to talk through what you need and give you a clear price.",
+    ...(offerNote ? ["", offerNote] : []),
     "",
     `If you'd rather chat sooner, call me on ${PHONE_DISPLAY} or message me on WhatsApp: ${WHATSAPP}`,
     "",
@@ -94,6 +98,7 @@ export async function sendConfirmation({
       <p>Hi ${escapeHtml(first)},</p>
       <p>Thanks for getting in touch about ${escapeHtml(business)}. Your message has come straight to me.</p>
       <p>I reply to every enquiry the same working day. I'll be in touch to talk through what you need and give you a clear price.</p>
+      ${offerNote ? `<p>${escapeHtml(offerNote)}</p>` : ""}
       <p style="margin:28px 0">
         <a href="${WHATSAPP}" style="background:#5ee392;color:#0e1210;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid #0e1210;display:inline-block">Message me on WhatsApp</a>
       </p>

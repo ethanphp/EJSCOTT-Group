@@ -1,5 +1,6 @@
 import { ArrowRight, Phone, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { PHONE_TEL, WHATSAPP } from "@/lib/site";
+import { offerActive } from "@/lib/offer";
 
 /** Pages without their own contact form pass ctaHref="/#contact". */
 export default function MobileContactBar({ ctaHref = "#contact" }: { ctaHref?: string }) {
@@ -23,7 +24,7 @@ export default function MobileContactBar({ ctaHref = "#contact" }: { ctaHref?: s
         href={ctaHref}
         className="sticker-sm inline-flex items-center justify-center gap-1.5 rounded-full bg-blue py-3 text-sm font-semibold text-white active:translate-y-0.5 active:shadow-none"
       >
-        Get a quote <ArrowRight weight="bold" />
+        {offerActive() ? "£0 deposit" : "Get a quote"} <ArrowRight weight="bold" />
       </a>
     </div>
   );

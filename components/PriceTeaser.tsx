@@ -2,6 +2,8 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { plans, type PlanNeed } from "@/lib/site";
+import GiftTag from "@/components/GiftTag";
+import { offerActive, offerPlans } from "@/lib/offer";
 
 /** One row of "from" prices with a link to /pricing. Used everywhere except /pricing itself. */
 export default function PriceTeaser({
@@ -15,6 +17,7 @@ export default function PriceTeaser({
   websitesOnly?: boolean;
 }) {
   const shown = websitesOnly ? plans.filter((p) => p.need !== "Custom build") : plans;
+  const offerOn = offerActive();
   return (
     <section className="border-b-[2.5px] border-ink px-5 py-20 md:px-10 md:py-24">
       <div className="mx-auto max-w-[1400px]">
@@ -30,16 +33,28 @@ export default function PriceTeaser({
             {shown.map((p) => {
               const { headline, unit } = p.price.monthly;
               const featured = p.need === highlight;
+              const d = offerOn ? offerPlans[p.need] : undefined;
               return (
                 <li
                   key={p.name}
-                  className={`sticker-sm rounded-2xl p-6 ${featured ? "bg-green" : "bg-white"}`}
+                  className={`sticker-sm relative rounded-2xl p-6 ${featured ? "bg-green" : "bg-white"}`}
                 >
+                  {d && (
+                    <GiftTag color="blue" className="absolute -top-4 right-4 rotate-[3deg] text-xs">
+                      {d.tag}
+                    </GiftTag>
+                  )}
                   <p className="font-display text-lg font-semibold tracking-tight">{p.name}</p>
                   <p className="mt-3 font-display text-4xl font-semibold tracking-tighter">
                     {headline}
                     {unit && <span className="ml-1 text-base font-medium tracking-normal text-ink/60">{unit}</span>}
                   </p>
+                  {d?.monthlyWas && (
+                    <p className="mt-2 text-sm">
+                      <span className="mr-2 text-ink/50 line-through">{d.monthlyWas}</span>
+                      <b>£0 deposit in December</b>
+                    </p>
+                  )}
                   <p className="mt-2 text-sm text-ink/70">{p.audience}</p>
                 </li>
               );
