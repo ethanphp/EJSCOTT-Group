@@ -1,4 +1,6 @@
-import { cleanFields, clean, isEmail, readJson, sendLead } from "@/lib/leads";
+import { after } from "next/server";
+import { cleanFields, clean, contactProblem, isEmail, readJson, sendConfirmation, sendLead } from "@/lib/leads";
+import { cleanPage, markLeadEmailed, saveLead, track } from "@/lib/store";
 
 const LIMITS = {
   name: 100,
@@ -30,24 +32,47 @@ export async function POST(req: Request) {
     );
   }
 
+  const problem = contactProblem(fields.contact);
+  if (problem) {
+    return Response.json({ success: false, error: problem }, { status: 400 });
+  }
+
+  const page = cleanPage(fields.source);
+  const rows: [string, string][] = [
+    ["Name", fields.name],
+    ["Business", fields.business],
+    ["Contact", fields.contact],
+    ["Looking for", fields.need || "Not specified"],
+    ["Message", fields.message || "—"],
+    ["Referred by", fields.referredBy || "—"],
+    ["Sent from", page],
+  ];
+
+  // Save first, so the lead is kept even if the email doesn't go.
+  const leadId = await saveLead({ kind: "contact", rows, source: page });
+
   const sent = await sendLead({
     heading: "New lead",
     subject: `New lead: ${fields.business}${fields.need ? ` (${fields.need})` : ""}${
       fields.referredBy ? ` · referred by ${fields.referredBy}` : ""
     }`,
-    rows: [
-      ["Name", fields.name],
-      ["Business", fields.business],
-      ["Contact", fields.contact],
-      ["Looking for", fields.need || "Not specified"],
-      ["Message", fields.message || "—"],
-      ["Referred by", fields.referredBy || "—"],
-      ["Sent from", fields.source || "/"],
-    ],
+    rows,
     replyTo: isEmail(fields.contact) ? fields.contact : undefined,
   });
 
-  return sent
+  const kept = sent || leadId !== null;
+
+  after(async () => {
+    await Promise.all([
+      leadId ? markLeadEmailed(leadId, sent) : null,
+      track(kept ? "form_sent" : "form_failed", page),
+      kept && isEmail(fields.contact)
+        ? sendConfirmation({ to: fields.contact, name: fields.name, business: fields.business })
+        : null,
+    ]);
+  });
+
+  return kept
     ? Response.json({ success: true })
     : Response.json({ success: false, error: "Could not send." }, { status: 502 });
 }

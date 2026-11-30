@@ -1,4 +1,6 @@
-import { cleanFields, clean, isEmail, readJson, sendLead } from "@/lib/leads";
+import { after } from "next/server";
+import { cleanFields, clean, contactProblem, isEmail, readJson, sendLead } from "@/lib/leads";
+import { markLeadEmailed, saveLead } from "@/lib/store";
 import { referral } from "@/lib/site";
 
 const LIMITS = {
@@ -30,22 +32,34 @@ export async function POST(req: Request) {
     );
   }
 
+  const problem = contactProblem(fields.contact);
+  if (problem) {
+    return Response.json({ success: false, error: problem }, { status: 400 });
+  }
+
   const isClient = fields.isClient === "yes";
+  const rows: [string, string][] = [
+    ["Referred by", fields.name],
+    ["Their contact", fields.contact],
+    ["Existing client?", `${isClient ? "Yes" : "No"} (reward: ${isClient ? referral.clientReward : referral.otherReward})`],
+    ["Business referred", fields.business],
+    ["Business contact", fields.theirContact || "Not given"],
+    ["Notes", fields.message || "—"],
+  ];
+
+  // Save first, so the referral is kept even if the email doesn't go.
+  const leadId = await saveLead({ kind: "referral", rows, source: "/refer" });
+
   const sent = await sendLead({
     heading: "New referral",
     subject: `New referral: ${fields.business} (from ${fields.name}${isClient ? ", client" : ""})`,
-    rows: [
-      ["Referred by", fields.name],
-      ["Their contact", fields.contact],
-      ["Existing client?", `${isClient ? "Yes" : "No"} (reward: ${isClient ? referral.clientReward : referral.otherReward})`],
-      ["Business referred", fields.business],
-      ["Business contact", fields.theirContact || "Not given"],
-      ["Notes", fields.message || "—"],
-    ],
+    rows,
     replyTo: isEmail(fields.contact) ? fields.contact : undefined,
   });
 
-  return sent
+  if (leadId) after(() => markLeadEmailed(leadId, sent));
+
+  return sent || leadId
     ? Response.json({ success: true })
     : Response.json({ success: false, error: "Could not send." }, { status: 502 });
 }

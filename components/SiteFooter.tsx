@@ -32,6 +32,11 @@ export default function SiteFooter() {
                 WhatsApp
               </a>
             </p>
+            <p className="mt-3 text-sm">
+              <a href={`mailto:${company.email}`} className="font-semibold text-cream hover:text-green">
+                {company.email}
+              </a>
+            </p>
             <p className="mt-5 text-sm">
               <Link href="/work" className="font-semibold text-cream hover:text-green">
                 See our work →

@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP, company } from "@/lib/site";
 
 export default function ContactSection({
   heading = "Let's get you online.",
@@ -26,9 +26,8 @@ export default function ContactSection({
           <p className="mt-6 text-lg leading-relaxed text-ink/70">{intro}</p>
         </Reveal>
 
-        <Reveal delay={0.15}>
-          <ContactForm defaultNeed={defaultNeed} source={source} />
-        </Reveal>
+        {/* Not animated: the form must be usable the moment the page arrives. */}
+        <ContactForm defaultNeed={defaultNeed} source={source} />
 
         <p className="mt-8 text-sm text-ink/60">
           Rather talk? Call{" "}
@@ -38,6 +37,10 @@ export default function ContactSection({
           or{" "}
           <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold text-blue hover:underline">
             message me on WhatsApp
+          </a>
+          . Or email{" "}
+          <a href={`mailto:${company.email}`} className="font-semibold text-blue hover:underline">
+            {company.email}
           </a>
           .
         </p>

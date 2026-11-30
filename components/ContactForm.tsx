@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 import { CHOOSE_NEED_EVENT } from "@/components/Pricing";
 import { PHONE_DISPLAY, REPLY_PROMISE, WHATSAPP, needs } from "@/lib/site";
+import { contactProblem, emailTypoFix } from "@/lib/contact-check";
+import { trackEvent } from "@/lib/track-client";
 
 export const inputClass =
   "rounded-xl border-2 border-ink/15 bg-cream px-4 py-3 outline-none transition-colors focus:border-ink focus-visible:ring-4 focus-visible:ring-green/40";
@@ -36,14 +38,44 @@ export default function ContactForm({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [sentName, setSentName] = useState("");
+  const [contactError, setContactError] = useState("");
+  // The typo suggestion is shown once; sending the same address again goes ahead.
+  const [typoWarned, setTypoWarned] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const movedStep = useRef(false);
+  const trackedSteps = useRef(new Set<number>());
+
+  // Count the form being seen once per visit, so drop-off per step can be compared.
+  useEffect(() => {
+    const el = formRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          trackEvent("form_seen");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Counted when the visitor moves forward, not when a page opens the form on step 2.
+  function trackStep(next: number) {
+    if (next === 0 || trackedSteps.current.has(next)) return;
+    trackedSteps.current.add(next);
+    trackEvent(next === 1 ? "form_step_2" : "form_step_3");
+  }
 
   useEffect(() => {
     function onChoose(e: Event) {
       const need = (e as CustomEvent<string>).detail;
       setForm((f) => ({ ...f, need }));
       setStep((s) => Math.max(s, 1));
+      trackStep(1);
     }
     window.addEventListener(CHOOSE_NEED_EVENT, onChoose);
     return () => window.removeEventListener(CHOOSE_NEED_EVENT, onChoose);
@@ -57,11 +89,13 @@ export default function ContactForm({
 
   function goTo(next: number) {
     movedStep.current = true;
+    if (next > step) trackStep(next);
     setStep(next);
   }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (e.target.name === "contact") setContactError("");
   }
 
   function chooseNeed(need: string) {
@@ -75,6 +109,19 @@ export default function ContactForm({
       goTo(step + 1);
       return;
     }
+
+    const problem = contactProblem(form.contact);
+    if (problem) {
+      setContactError(problem);
+      return;
+    }
+    const fix = emailTypoFix(form.contact);
+    if (fix && typoWarned !== form.contact) {
+      setTypoWarned(form.contact);
+      setContactError(`Did you mean ${fix}? Check it and press the button again if yours is right.`);
+      return;
+    }
+    setContactError("");
 
     setStatus("sending");
     setErrorMessage("");
@@ -124,7 +171,7 @@ export default function ContactForm({
   const isLastStep = step === steps.length - 1;
 
   return (
-    <form onSubmit={handleSubmit} className="sticker mt-10 rounded-3xl bg-white p-8 text-left md:p-10">
+    <form ref={formRef} onSubmit={handleSubmit} className="sticker mt-10 rounded-3xl bg-white p-8 text-left md:p-10">
       <div className="flex items-center justify-between gap-4">
         <p className="font-display text-sm font-semibold uppercase tracking-widest text-ink/60">
           Step {step + 1} of {steps.length}
@@ -220,10 +267,37 @@ export default function ContactForm({
               value={form.contact}
               onChange={handleChange}
               type="text"
+              autoComplete="email"
               required
               placeholder="hello@gmail.com or 07..."
+              aria-invalid={contactError ? true : undefined}
+              aria-describedby={contactError ? "contact-error" : undefined}
               className={inputClass}
             />
+            {contactError && (
+              <p
+                id="contact-error"
+                role="alert"
+                className="rounded-xl border-2 border-ink bg-[#ffe1dc] px-4 py-3 text-sm font-medium"
+              >
+                {contactError}
+                {emailTypoFix(form.contact) && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm({ ...form, contact: emailTypoFix(form.contact)! });
+                        setContactError("");
+                      }}
+                      className="font-semibold underline decoration-2 underline-offset-4"
+                    >
+                      Use {emailTypoFix(form.contact)}
+                    </button>
+                  </>
+                )}
+              </p>
+            )}
           </div>
 
           {showReferral || form.referredBy ? (

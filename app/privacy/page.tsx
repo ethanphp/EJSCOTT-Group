@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         ])}
       />
 
-      <SiteHeader />
+      <SiteHeader ctaHref="/#contact" />
 
       <main className="flex-1">
         <article className="mx-auto max-w-[760px] px-5 pt-14 pb-24 md:px-10 md:pt-20 md:pb-32">
@@ -237,7 +237,7 @@ export default function PrivacyPage() {
       </main>
 
       <SiteFooter />
-      <MobileContactBar />
+      <MobileContactBar ctaHref="/#contact" />
     </>
   );
 }

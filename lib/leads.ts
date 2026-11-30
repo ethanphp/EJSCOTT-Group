@@ -1,10 +1,10 @@
-import { Resend } from "resend";
+import { canEmailCustomers, sendMail } from "@/lib/mailer";
+import { PHONE_DISPLAY, REPLY_PROMISE, WHATSAPP } from "@/lib/site";
 
-// Set these in the hosting environment. The fallbacks keep the forms working
-// until a sending domain is verified in Resend.
+export { contactProblem, isEmail } from "@/lib/contact-check";
+
+// Where lead emails go. Set CONTACT_TO_EMAIL in the hosting environment to change it.
 const TO = process.env.CONTACT_TO_EMAIL ?? "ethan@ejscott.co.uk";
-const FROM =
-  process.env.CONTACT_FROM_EMAIL ?? "EJSCOTT Leads <onboarding@resend.dev>";
 
 export function clean(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -15,10 +15,6 @@ export function cleanFields<K extends string>(body: Record<string, unknown>, lim
   return Object.fromEntries(
     (Object.keys(limits) as K[]).map((key) => [key, clean(body[key], limits[key])])
   ) as Record<K, string>;
-}
-
-export function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function escapeHtml(value: string) {
@@ -51,29 +47,67 @@ export async function sendLead({
   rows: [string, string][];
   replyTo?: string;
 }) {
-  try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: FROM,
-      to: [TO],
-      replyTo,
-      subject,
-      html: `<h2>${escapeHtml(heading)}</h2>${rows
-        .map(
-          ([label, value]) =>
-            `<p><strong>${label}:</strong> ${escapeHtml(value).replace(/\n/g, "<br>")}</p>`
-        )
-        .join("")}`,
-      text: rows.map(([label, value]) => `${label}: ${value}`).join("\n"),
-    });
+  return sendMail({
+    kind: "lead",
+    fromName: "EJSCOTT Leads",
+    to: TO,
+    replyTo,
+    subject,
+    html: `<h2>${escapeHtml(heading)}</h2>${rows
+      .map(
+        ([label, value]) =>
+          `<p><strong>${label}:</strong> ${escapeHtml(value).replace(/\n/g, "<br>")}</p>`
+      )
+      .join("")}`,
+    text: rows.map(([label, value]) => `${label}: ${value}`).join("\n"),
+  });
+}
 
-    if (error) {
-      console.error("Resend error", error);
-      return false;
-    }
-    return true;
-  } catch (error) {
-    console.error("Lead email error", error);
-    return false;
-  }
+/** Thanks the visitor by email. Returns false if it wasn't sent (or couldn't be). */
+export async function sendConfirmation({
+  to,
+  name,
+  business,
+}: {
+  to: string;
+  name: string;
+  business: string;
+}) {
+  // Without SMTP set up, mail to customers can't be sent (see lib/mailer.ts).
+  if (!canEmailCustomers()) return false;
+  const first = name.split(" ")[0];
+  const text = [
+    `Hi ${first},`,
+    "",
+    `Thanks for getting in touch about ${business}. Your message has come straight to me.`,
+    "",
+    `${REPLY_PROMISE} I'll come back to you with a clear price and a free homepage design to look at. There's nothing to pay until you're happy with it.`,
+    "",
+    `If you'd rather chat sooner, call me on ${PHONE_DISPLAY} or message me on WhatsApp: ${WHATSAPP}`,
+    "",
+    "Ethan",
+    "EJSCOTT Group",
+  ].join("\n");
+
+  const html = `
+    <div style="font-family:system-ui,sans-serif;color:#0e1210;max-width:520px;line-height:1.6">
+      <p>Hi ${escapeHtml(first)},</p>
+      <p>Thanks for getting in touch about ${escapeHtml(business)}. Your message has come straight to me.</p>
+      <p>${escapeHtml(REPLY_PROMISE)} I'll come back to you with a clear price and a free homepage design to look at. There's nothing to pay until you're happy with it.</p>
+      <p style="margin:28px 0">
+        <a href="${WHATSAPP}" style="background:#5ee392;color:#0e1210;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid #0e1210;display:inline-block">Message me on WhatsApp</a>
+      </p>
+      <p>Or call me on ${escapeHtml(PHONE_DISPLAY)}.</p>
+      <p>Ethan<br>EJSCOTT Group</p>
+    </div>`;
+
+  return sendMail({
+    kind: "confirmation",
+    fromName: "Ethan at EJSCOTT Group",
+    to,
+    replyTo: TO,
+    subject: "Thanks, I've got your message",
+    html,
+    text,
+  });
 }

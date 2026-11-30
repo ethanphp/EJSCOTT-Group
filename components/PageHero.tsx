@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Reveal from "@/components/Reveal";
 import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 
 export default function PageHero({
@@ -45,11 +44,9 @@ export default function PageHero({
           {title}
         </h1>
 
-        <Reveal delay={0.15}>
-          <p className="mt-8 max-w-[56ch] text-lg leading-relaxed text-ink/70 md:text-xl">{lead}</p>
-        </Reveal>
+        <p className="mt-8 max-w-[56ch] text-lg leading-relaxed text-ink/70 md:text-xl">{lead}</p>
 
-        <Reveal delay={0.25}>
+        <div>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href={cta.href}
@@ -69,7 +66,7 @@ export default function PageHero({
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

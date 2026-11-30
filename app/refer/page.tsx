@@ -247,7 +247,7 @@ export default function ReferPage() {
       </main>
 
       <SiteFooter />
-      <MobileContactBar />
+      <MobileContactBar ctaHref="/#contact" />
     </>
   );
 }

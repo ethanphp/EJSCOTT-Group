@@ -29,7 +29,9 @@ import { PHONE_DISPLAY, PHONE_TEL, SITE_URL, WHATSAPP, businessJsonLd, faqs, fea
 import { shortName, towns } from "@/lib/towns";
 import { industries } from "@/lib/industries";
 
+// The homepage title leads with what people search for ("web design Stevenage").
 export const metadata: Metadata = {
+  title: { absolute: "Web Design in Stevenage & Hertfordshire | EJSCOTT Group" },
   alternates: { canonical: "/" },
 };
 
@@ -92,7 +94,11 @@ export default function EJScottLanding() {
           <div className="mx-auto max-w-[1400px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
             <div className="grid gap-14 md:grid-cols-2 md:items-center">
               <div>
-                <h1 className="mt-7 font-display text-5xl font-semibold leading-[1.05] tracking-tighter md:text-7xl">
+                <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tighter md:text-7xl">
+                  {/* The eyebrow is part of the H1 so Google reads the location and service. */}
+                  <span className="mb-7 block text-sm font-semibold uppercase tracking-widest text-ink/70">
+                    Web design in Stevenage &amp; Hertfordshire
+                  </span>
                   Get your business{" "}
                   <StickerBadge color="green" rotate={-2}>
                     online
@@ -103,16 +109,16 @@ export default function EJScottLanding() {
                   </StickerBadge>
                 </h1>
 
-                <Reveal delay={0.15}>
+                <div>
                   <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-ink/70 md:text-xl">
                     We design, build and manage your entire online
                     presence. Website, bookings, and updates, all handled
                     for you. Perfect for busy owners who&apos;d rather leave
                     the tech to us, wherever your business is based.
                   </p>
-                </Reveal>
+                </div>
 
-                <Reveal delay={0.25}>
+                <div>
                   <div className="mt-9 flex flex-wrap items-center gap-4">
                     <a
                       href="#contact"
@@ -139,7 +145,7 @@ export default function EJScottLanding() {
                       <Check weight="bold" className="text-green-deep" /> Hertfordshire-based, UK-wide
                     </li>
                   </ul>
-                </Reveal>
+                </div>
               </div>
 
               <Reveal delay={0.2} y={0} className="relative hidden md:block">

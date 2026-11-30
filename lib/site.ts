@@ -8,7 +8,8 @@ export const ogImage = {
   height: 630,
   alt: "EJSCOTT Group: websites, online booking and apps for local businesses",
 };
-export const PHONE_DISPLAY = "+44 7942 672887";
+// UK format: what local customers expect to see and type. The tel: link stays international.
+export const PHONE_DISPLAY = "07942 672887";
 export const PHONE_TEL = "tel:+447942672887";
 export const PHONE_E164 = "+447942672887";
 export const WHATSAPP = "https://wa.me/message/PSC3D7DUXKF6N1";

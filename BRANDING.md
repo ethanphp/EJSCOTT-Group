@@ -167,7 +167,7 @@ offset ink shadow, like a sticker on a page. No blur, no soft shadows.
 - Sections: `py-24 md:py-32`. Text blocks are kept narrow (`max-w-[60ch]`).
 - Grids: 3–4 equal columns on desktop, one column on phones. Gaps `gap-6`/`gap-8`.
 - Every page ends with the contact section, then the footer.
-- Mobile: a fixed Call / WhatsApp bar sits at the bottom of every page
+- Mobile: a fixed Call / WhatsApp / Free design bar sits at the bottom of every page
   (`MobileContactBar`); the footer has extra bottom padding so it's never hidden.
 
 ---
@@ -181,8 +181,8 @@ don't restyle copies.
 |---|---|
 | `SiteHeader` | Cream bar, logo left, links, blue "Get a free design" pill. Sticky |
 | `MobileMenu` | Below `lg`: white sticker menu button; panel slides down with large Space Grotesk links and a blue CTA |
-| `SiteFooter` | Ink, dark logo, phone and WhatsApp, referral link, all town and industry links |
-| `MobileContactBar` | Phones only: ink "Call" and green "WhatsApp" pills |
+| `SiteFooter` | Ink, dark logo, phone, WhatsApp and email, referral link, all town and industry links |
+| `MobileContactBar` | Phones only: ink "Call", green "WhatsApp" and blue "Free design" pills |
 | `PageHero` | Breadcrumbs, headline, lead, ink CTA + underlined secondary link, three ticks |
 | `Pricing` | Deposit + monthly / pay-once toggle, three plan cards, best fit in green |
 | `ContactForm` / `ContactSection` | White sticker form card, blue full-width submit |
@@ -276,10 +276,11 @@ answers, the contact form, town pages and print speak as **Ethan** ("I").
 | Item | Value | Notes |
 |---|---|---|
 | Website | **www.ejscott.co.uk** | `ejscott.co.uk` redirects here. `SITE_URL` in `lib/site.ts` |
-| Phone (web) | **+44 7942 672887** | `PHONE_DISPLAY` / `PHONE_TEL` in `lib/site.ts` |
-| Phone (print) | **07942 672887** | Same number, UK local format |
+| Phone (web) | **07942 672887** | `PHONE_DISPLAY` / `PHONE_TEL` in `lib/site.ts`. UK format on screen; the `tel:` link is `+447942672887` |
+| Phone (print) | **07942 672887** | Same as the web |
+| Email | **ethan@ejscott.co.uk** | `company.email` in `lib/site.ts`. Footer and contact section |
 | WhatsApp | `https://wa.me/message/PSC3D7DUXKF6N1` | `WHATSAPP` in `lib/site.ts` |
-| Lead emails | `CONTACT_TO_EMAIL` env var | Falls back to ethan@ejscott.co.uk |
+| Lead emails | `CONTACT_TO_EMAIL` env var | Falls back to ethan@ejscott.co.uk. Sent from the `SMTP_USER` mailbox |
 
 The same phone number must appear everywhere: site, Google Business Profile,
 social profiles and print. When it changes, update `lib/site.ts`, then Google,
@@ -350,5 +351,9 @@ slide-deck styling, no corporate boilerplate.
 3. **Unused starter files.** `public/file.svg`, `globe.svg`, `next.svg`,
    `vercel.svg` and `window.svg` are left from the Next.js template.
 4. **No testimonials yet.** Ask DJ Steve Dee and the tutor for quotes.
-5. **Lead email sender.** Verify the domain in Resend and set `CONTACT_FROM_EMAIL`
-   so lead emails don't come from Resend's test address.
+5. **Email sending.** The site sends through the ejscott.co.uk mailbox on Krystal
+   over SMTP. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in Vercel.
+   Until then it falls back to Resend's test sender: lead emails reach you, but
+   customers get no confirmation email and no invoice login links.
+6. **Lead storage.** Add Upstash for Redis in Vercel → Storage so every lead is
+   saved and form/tap counts are recorded. Leads and counts are at `/admin/leads`.
