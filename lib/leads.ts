@@ -81,7 +81,7 @@ export async function sendConfirmation({
     "",
     `Thanks for getting in touch about ${business}. Your message has come straight to me.`,
     "",
-    `${REPLY_PROMISE} I'll come back to you with a clear price and a free homepage design to look at. There's nothing to pay until you're happy with it.`,
+    `${REPLY_PROMISE} I'll be in touch to talk through what you need and give you a clear price.`,
     "",
     `If you'd rather chat sooner, call me on ${PHONE_DISPLAY} or message me on WhatsApp: ${WHATSAPP}`,
     "",
@@ -93,7 +93,7 @@ export async function sendConfirmation({
     <div style="font-family:system-ui,sans-serif;color:#0e1210;max-width:520px;line-height:1.6">
       <p>Hi ${escapeHtml(first)},</p>
       <p>Thanks for getting in touch about ${escapeHtml(business)}. Your message has come straight to me.</p>
-      <p>${escapeHtml(REPLY_PROMISE)} I'll come back to you with a clear price and a free homepage design to look at. There's nothing to pay until you're happy with it.</p>
+      <p>${escapeHtml(REPLY_PROMISE)} I'll be in touch to talk through what you need and give you a clear price.</p>
       <p style="margin:28px 0">
         <a href="${WHATSAPP}" style="background:#5ee392;color:#0e1210;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid #0e1210;display:inline-block">Message me on WhatsApp</a>
       </p>
