@@ -192,7 +192,7 @@ don't restyle copies.
 | `WorkGrid` | Ink section, real project screenshots, cream "View site" pills |
 | `ReferralBanner` | Blue band, green gift tile, cream "Refer a business" pill |
 | `StickerBadge` | Tilted green or blue sticker for headline words |
-| `ServicesMenu` | Desktop "Services" dropdown in the header: white sticker panel, one row per service with its "from" price |
+| `NavMenu` | Desktop header dropdowns (Services, Areas, Industries): the label links to the hub page, the caret or a mouse hover opens a white sticker panel. Services shows one row per service with its "from" price; Areas and Industries are compact columns with a "See every…" link |
 | `ProofStrip` | Homepage, under the hero: big Space Grotesk figures with a "Last updated" date. True figures only (`proof` in `lib/site.ts`) |
 | `AdviceBand` | Paper band after pricing: "Not sure which is right for you?" with Call, WhatsApp and a form link |
 | `GuaranteeBadge` | White sticker card with a tilted green seal: the fixed-price promise (`guarantee` in `lib/site.ts`). Under pricing and the contact form |
@@ -332,7 +332,8 @@ one sentence.
 - **Seasonal offers** live in `lib/offer.ts`: dates, per-plan deals and the small print.
   Everything switches on and off by date (pages re-render every 15 minutes), so
   nothing needs touching on the day. Festive styling is gift tags, a ribbon and a bow
-  in our own colours: no red, no snowflakes. Set `OFFER_PREVIEW=1` on the dev server
+  in our own colours: no red, no snowflakes. Decoration goes on the frame, never across
+  a client's screenshot: the ribbon runs under the browser bar and the bow sits on the corner. Set `OFFER_PREVIEW=1` on the dev server
   to see an offer before it starts.
 - **Custom builds stay off the homepage.** The £2,500 tier is for people who go
   looking for it: services, pricing, and the relevant industry pages.

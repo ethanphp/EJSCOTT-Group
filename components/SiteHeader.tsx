@@ -1,15 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
-import ServicesMenu from "@/components/ServicesMenu";
+import NavMenu from "@/components/NavMenu";
 import OfferBar from "@/components/OfferBar";
 import { fromPrice, services } from "@/lib/services";
 import { CARE_FROM } from "@/lib/site";
+import { shortName, towns } from "@/lib/towns";
+import { industries } from "@/lib/industries";
 
 const serviceItems = [
   ...services.map((s) => ({ href: `/services/${s.slug}`, label: s.title, detail: fromPrice(s.plan) })),
   { href: "/switch", label: "Switch your existing site", detail: `Care plans from ${CARE_FROM}` },
 ];
+
+const areaItems = towns.map((t) => ({ href: `/web-design/${t.slug}`, label: shortName(t) }));
+const industryItems = industries.map((i) => ({ href: `/websites-for/${i.slug}`, label: i.name }));
 
 const links = [
   { href: "/work", label: "Our work" },
@@ -18,6 +23,7 @@ const links = [
   { href: "/websites-for", label: "Industries" },
   { href: "/how-we-work", label: "How we work" },
 ];
+const plainLinks = links.filter((l) => l.href !== "/web-design" && l.href !== "/websites-for");
 
 const mobileLinks = [
   { href: "/services", label: "Services" },
@@ -46,8 +52,22 @@ export default function SiteHeader({ ctaHref = "#contact" }: { ctaHref?: string 
           </Link>
 
           <div className="hidden items-center gap-6 lg:flex">
-            <ServicesMenu items={serviceItems} />
-            {links.map((l) => (
+            <NavMenu id="services" label="Services" href="/services" items={serviceItems} />
+            {plainLinks.slice(0, 2).map((l) => (
+              <Link key={l.href} href={l.href} className="text-[15px] font-medium text-ink/80 hover:text-ink">
+                {l.label}
+              </Link>
+            ))}
+            <NavMenu id="areas" label="Areas" href="/web-design" items={areaItems} columns={3} allLabel="See every area" />
+            <NavMenu
+              id="industries"
+              label="Industries"
+              href="/websites-for"
+              items={industryItems}
+              columns={2}
+              allLabel="See every industry"
+            />
+            {plainLinks.slice(2).map((l) => (
               <Link key={l.href} href={l.href} className="text-[15px] font-medium text-ink/80 hover:text-ink">
                 {l.label}
               </Link>

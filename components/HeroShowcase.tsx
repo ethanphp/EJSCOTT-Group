@@ -51,7 +51,8 @@ export default function HeroShowcase({ festive }: { festive?: { sticker: string;
           aria-label={`See how we built ${current.client}`}
           className="sticker group block overflow-hidden rounded-3xl bg-white"
         >
-          <div className="flex items-center gap-2 border-b-2 border-ink px-4 py-3">
+          {/* Fixed height so the festive bow lines up with the ribbon under this bar. */}
+          <div className="flex h-12 items-center gap-2 border-b-2 border-ink px-4">
             <span className="h-3 w-3 rounded-full border border-ink/20 bg-[#ff5f57]" />
             <span className="h-3 w-3 rounded-full border border-ink/20 bg-[#febc2e]" />
             <span className="h-3 w-3 rounded-full border border-ink/20 bg-[#28c840]" />
@@ -61,9 +62,11 @@ export default function HeroShowcase({ festive }: { festive?: { sticker: string;
             </span>
             <ArrowUpRight
               weight="bold"
-              className="ml-1 shrink-0 text-ink/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+              className={`ml-1 shrink-0 text-ink/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink ${festive ? "invisible" : ""}`}
             />
           </div>
+          {/* Festive ribbon: one band along the bottom of the browser bar, clear of the screenshot. */}
+          {festive && <div aria-hidden="true" className="h-3 border-b-2 border-ink bg-blue" />}
           <div className="relative aspect-[16/10] bg-ink">
             {slides.map((s, i) => (
               <Image
@@ -79,9 +82,6 @@ export default function HeroShowcase({ festive }: { festive?: { sticker: string;
             ))}
             {festive && (
               <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                <span className="absolute inset-y-0 left-[62%] w-9 border-x-[2.5px] border-ink bg-blue" />
-                <span className="absolute inset-x-0 top-[40%] h-9 border-y-[2.5px] border-ink bg-blue" />
-                <Bow className="absolute top-[40%] left-[62%] w-32 -translate-x-[46px] -translate-y-[33px]" />
                 <GiftTag string className="absolute bottom-[12%] left-[10%] -rotate-[5deg] text-lg">
                   {festive.tag}
                 </GiftTag>
@@ -89,6 +89,10 @@ export default function HeroShowcase({ festive }: { festive?: { sticker: string;
             )}
           </div>
         </Link>
+
+        {/* Bow tied on the ribbon at the top-right corner, half off the frame. The knot sits
+            on the band: bar 48px + half the 12px band = 54px down, 28px in from the edge. */}
+        {festive && <Bow className="pointer-events-none absolute top-4 -right-5 w-24" />}
 
         {/* Phone */}
         <div className="sticker absolute -bottom-10 -right-5 w-[26%] rounded-[1.6rem] bg-ink p-1.5 lg:-right-10">
