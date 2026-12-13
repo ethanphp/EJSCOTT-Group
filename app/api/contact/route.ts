@@ -1,5 +1,16 @@
 import { after } from "next/server";
-import { cleanFields, clean, contactProblem, isEmail, readJson, sendConfirmation, sendLead } from "@/lib/leads";
+import {
+  cleanFields,
+  clean,
+  contactProblem,
+  isEmail,
+  readAttribution,
+  readJson,
+  sendConfirmation,
+  sendLead,
+  splitContact,
+} from "@/lib/leads";
+import { alertLead } from "@/lib/notify";
 import { cleanPage, markLeadEmailed, saveLead, track } from "@/lib/store";
 import { offer, offerActive } from "@/lib/offer";
 
@@ -39,6 +50,7 @@ export async function POST(req: Request) {
   }
 
   const page = cleanPage(fields.source);
+  const { channel, landing } = readAttribution(body.attribution);
   // Enquiries made while the December offer runs are tagged, so we can count them later.
   const duringOffer = offerActive();
   const rows: [string, string][] = [
@@ -49,11 +61,24 @@ export async function POST(req: Request) {
     ["Message", fields.message || "—"],
     ["Referred by", fields.referredBy || "—"],
     ["Sent from", page],
+    ["Came from", channel],
+    ...(landing && landing !== page ? ([["First page", landing]] as [string, string][]) : []),
     ...(duringOffer ? ([["Offer", offer.name]] as [string, string][]) : []),
   ];
 
   // Save first, so the lead is kept even if the email doesn't go.
-  const leadId = await saveLead({ kind: "contact", rows, source: page });
+  const leadId = await saveLead({
+    kind: "contact",
+    rows,
+    source: page,
+    name: fields.name,
+    business: fields.business,
+    ...splitContact(fields.contact),
+    need: fields.need || undefined,
+    offer: duringOffer ? offer.name : undefined,
+    channel,
+    landing: landing || page,
+  });
 
   const sent = await sendLead({
     heading: "New lead",
@@ -70,6 +95,12 @@ export async function POST(req: Request) {
     await Promise.all([
       leadId ? markLeadEmailed(leadId, sent) : null,
       track(kept ? "form_sent" : "form_failed", page),
+      alertLead({
+        heading: `${duringOffer ? "[December offer] " : ""}New lead: ${fields.business}`,
+        id: leadId,
+        rows,
+        contact: fields.contact,
+      }),
       kept && isEmail(fields.contact)
         ? sendConfirmation({
             to: fields.contact,

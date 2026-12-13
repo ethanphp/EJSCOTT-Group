@@ -32,7 +32,24 @@ const PREFIX = "ejscott:";
 const LEADS = `${PREFIX}leads`; // sorted set of lead ids, scored by time
 const leadKey = (id: string) => `${PREFIX}lead:${id}`;
 
-export type LeadKind = "contact" | "referral";
+export type LeadKind = "contact" | "referral" | "website-check" | "manual";
+
+export const leadStatuses = {
+  new: "New",
+  replied: "Replied",
+  quoted: "Quoted",
+  won: "Won",
+  lost: "Lost",
+} as const;
+
+export type LeadStatus = keyof typeof leadStatuses;
+
+export function isLeadStatus(value: unknown): value is LeadStatus {
+  return typeof value === "string" && Object.hasOwn(leadStatuses, value);
+}
+
+/** Automatic emails a lead can be sent. Each goes at most once, recorded in `sent`. */
+export type LeadEmail = "offer-liveby" | "offer-ends" | "review" | "referral";
 
 export type StoredLead = {
   id: string;
@@ -44,7 +61,49 @@ export type StoredLead = {
   source: string;
   /** null until the email has been tried. */
   emailed: boolean | null;
+
+  // Added in December 2026. Older leads don't have these; read them with the helpers below.
+  name?: string;
+  business?: string;
+  email?: string;
+  phone?: string;
+  need?: string;
+  /** The offer's name, if the enquiry came in while one was running (lib/offer.ts). */
+  offer?: string;
+  /** Where the visitor came from, e.g. "Google search" (lib/attribution.ts). */
+  channel?: string;
+  /** The first page of their visit. */
+  landing?: string;
+
+  status?: LeadStatus;
+  statusAt?: number;
+  notes?: string;
+  /** YYYY-MM-DD. The daily email lists leads whose follow-up day has come. */
+  followUpOn?: string;
+  /** YYYY-MM-DD the client's site went live. Review and referral emails count from here. */
+  liveOn?: string;
+  /** Stripe customer id, once they've been made a customer. */
+  customerId?: string;
+  /** When each automatic email went, by type. */
+  sent?: Partial<Record<LeadEmail, number>>;
+  /** They asked not to get any more automatic emails. */
+  optedOut?: boolean;
 };
+
+export const leadStatus = (lead: StoredLead): LeadStatus => lead.status ?? "new";
+
+/** A row's value by its label, for leads saved before the named fields existed. */
+export function leadRow(lead: StoredLead, label: string) {
+  return lead.rows.find(([l]) => l === label)?.[1];
+}
+
+export function leadName(lead: StoredLead) {
+  return lead.name ?? leadRow(lead, "Name") ?? "";
+}
+
+export function leadBusiness(lead: StoredLead) {
+  return lead.business ?? leadRow(lead, "Business") ?? leadRow(lead, "Business referred") ?? "";
+}
 
 /** Saves a lead. Returns its id, or null if it couldn't be saved. */
 export async function saveLead(lead: Omit<StoredLead, "id" | "createdAt" | "emailed">) {
@@ -52,7 +111,7 @@ export async function saveLead(lead: Omit<StoredLead, "id" | "createdAt" | "emai
   if (!db) return null;
   const createdAt = Date.now();
   const id = `${createdAt.toString(36)}-${randomBytes(4).toString("hex")}`;
-  const record: StoredLead = { ...lead, id, createdAt, emailed: null };
+  const record: StoredLead = { ...lead, id, createdAt, emailed: null, status: lead.status ?? "new", statusAt: createdAt };
   try {
     await db.multi().set(leadKey(id), record).zadd(LEADS, { score: createdAt, member: id }).exec();
     return id;
@@ -62,25 +121,81 @@ export async function saveLead(lead: Omit<StoredLead, "id" | "createdAt" | "emai
   }
 }
 
-export async function markLeadEmailed(id: string, emailed: boolean) {
+export async function getLead(id: string) {
   const db = redis();
-  if (!db) return;
+  if (!db || !/^[a-z0-9]+-[a-f0-9]{8}$/.test(id)) return null;
+  return db.get<StoredLead>(leadKey(id));
+}
+
+/** Changes some of a lead's fields. Returns the updated lead, or null if it isn't there. */
+export async function updateLead(id: string, change: Partial<Omit<StoredLead, "id" | "createdAt">>) {
+  const db = redis();
+  if (!db) return null;
+  const record = await db.get<StoredLead>(leadKey(id));
+  if (!record) return null;
+  const updated: StoredLead = { ...record, ...change };
+  if (change.status && change.status !== record.status) updated.statusAt = Date.now();
+  await db.set(leadKey(id), updated);
+  return updated;
+}
+
+/** Notes that an automatic email went, so it's never sent twice. */
+export async function markLeadSent(id: string, email: LeadEmail) {
+  const record = await getLead(id);
+  if (record) await updateLead(id, { sent: { ...record.sent, [email]: Date.now() } });
+}
+
+export async function markLeadEmailed(id: string, emailed: boolean) {
   try {
-    const record = await db.get<StoredLead>(leadKey(id));
-    if (record) await db.set(leadKey(id), { ...record, emailed });
+    await updateLead(id, { emailed });
   } catch (error) {
     console.error("Lead update error", error);
   }
 }
 
 /** Newest first. */
-export async function listLeads(limit = 200) {
+export async function listLeads(limit = 500) {
   const db = redis();
   if (!db) return [];
   const ids = await db.zrange<string[]>(LEADS, 0, limit - 1, { rev: true });
   if (ids.length === 0) return [];
   const records = await db.mget<(StoredLead | null)[]>(...ids.map(leadKey));
   return records.filter((r): r is StoredLead => r !== null);
+}
+
+/* ---------- Limits and short-lived cache ---------- */
+
+/** Counts a hit against `key`. True if it's over `max` within `seconds`. Never throws. */
+export async function overLimit(key: string, max: number, seconds: number) {
+  const db = redis();
+  if (!db) return false;
+  try {
+    const k = `${PREFIX}limit:${key}`;
+    const [count] = (await db.multi().incr(k).expire(k, seconds, "NX").exec()) as [number, unknown];
+    return count > max;
+  } catch {
+    return false;
+  }
+}
+
+export async function cacheGet<T>(key: string) {
+  const db = redis();
+  if (!db) return null;
+  try {
+    return await db.get<T>(`${PREFIX}cache:${key}`);
+  } catch {
+    return null;
+  }
+}
+
+export async function cacheSet(key: string, value: unknown, seconds: number) {
+  const db = redis();
+  if (!db) return;
+  try {
+    await db.set(`${PREFIX}cache:${key}`, value, { ex: seconds });
+  } catch {
+    // A cache miss next time is fine.
+  }
 }
 
 /* ---------- Tracking ---------- */
@@ -95,6 +210,9 @@ export const trackedEvents = {
   call_tap: "Tapped Call",
   whatsapp_tap: "Tapped WhatsApp",
   email_tap: "Tapped email",
+  book_tap: "Tapped Book a call",
+  check_run: "Ran a website check",
+  check_sent: "Asked for the report",
 } as const;
 
 export type TrackedEvent = keyof typeof trackedEvents;
@@ -164,4 +282,19 @@ export function cleanPage(value: unknown) {
   if (typeof value !== "string") return "/";
   const path = value.split(/[?#]/)[0].slice(0, 100);
   return /^\/[\w\-/]*$/.test(path) ? path : "/";
+}
+
+/** Today's date in the UK as YYYY-MM-DD, the format date inputs use. */
+export function ukDate(date = new Date()) {
+  return date.toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+}
+
+/** Whole days from one YYYY-MM-DD date to another. */
+export function daysBetween(from: string, to: string) {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}
+
+/** The time `days` days ago, in milliseconds. */
+export function daysAgo(days: number) {
+  return Date.now() - days * 86_400_000;
 }

@@ -8,6 +8,7 @@ const companyLinks = [
   { href: "/work", label: "Our work" },
   { href: "/how-we-work", label: "How we work" },
   { href: "/switch", label: "Switch to us" },
+  { href: "/website-check", label: "Free website check" },
   { href: "/refer", label: "Refer a business" },
   { href: "/account", label: "Client log in" },
   { href: "/privacy", label: "Privacy" },

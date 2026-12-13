@@ -18,6 +18,20 @@ export const buttonWhite =
 export const textLink = "font-semibold underline decoration-2 underline-offset-4 hover:text-ink";
 export const labelClass = "font-display text-sm font-semibold";
 
+/** "13 Dec, 14:05" in UK time. */
+export const formatWhen = (ms: number) =>
+  new Date(ms).toLocaleString("en-GB", {
+    timeZone: "Europe/London",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+/** "13 Dec 2026" from a YYYY-MM-DD date. */
+export const formatDay = (ymd: string) =>
+  new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
 export function PortalShell({
   label,
   nav,
@@ -89,6 +103,11 @@ const pillColours: Record<string, string> = {
   Emailed: "bg-green",
   Saved: "bg-white",
   "Email failed": "bg-[#ffe1dc]",
+  New: "bg-white",
+  Replied: "bg-paper",
+  Quoted: "bg-paper",
+  Won: "bg-green",
+  Lost: "bg-[#ffe1dc]",
 };
 
 export function StatusPill({ label }: { label: string }) {

@@ -7,6 +7,7 @@ import PageHero from "@/components/PageHero";
 import AdviceBand from "@/components/AdviceBand";
 import FaqList, { faqJsonLd } from "@/components/FaqList";
 import ContactSection from "@/components/ContactSection";
+import WebsiteCheck from "@/components/WebsiteCheck";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
 import { ArrowsClockwise, Check, Hammer, Wrench } from "@phosphor-icons/react/dist/ssr";
 import { CARE_FROM, PHONE_DISPLAY, SITE_URL, businessJsonLd, ogImage, plans, type Faq } from "@/lib/site";
@@ -106,9 +107,28 @@ export default function SwitchPage() {
           title="Stuck with a website you can't change?"
           lead="Plenty of business owners end up with a website nobody looks after. We'll take yours over, sort out what's broken and keep it running from here on."
           cta={{ href: "#contact", label: "Tell us about your site" }}
-          secondary={{ href: "#options", label: "See the options" }}
+          secondary={{ href: "#check", label: "Check my website free" }}
           checks={[`Care plans from ${CARE_FROM}`, "Honest advice", "Same-day replies"]}
         />
+
+        <section id="check" className="border-b-[2.5px] border-ink bg-paper px-5 py-24 md:px-10 md:py-32">
+          <div className="mx-auto max-w-[900px]">
+            <Reveal>
+              <p className="font-display text-sm font-semibold uppercase tracking-widest text-green-deep">
+                Free website check
+              </p>
+              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tighter md:text-5xl">
+                See how yours is doing first.
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-ink/70">
+                Put in your web address and Google tests it on a phone, the way your customers see it.
+              </p>
+            </Reveal>
+            <div className="mt-10">
+              <WebsiteCheck source="/switch" />
+            </div>
+          </div>
+        </section>
 
         <section className="border-b-[2.5px] border-ink px-5 py-24 md:px-10 md:py-32">
           <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-2 lg:items-center">

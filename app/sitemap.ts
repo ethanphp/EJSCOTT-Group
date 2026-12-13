@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: `${SITE_URL}/switch`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/website-check`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/how-we-work`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/work`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     ...caseStudies.map((c) => ({

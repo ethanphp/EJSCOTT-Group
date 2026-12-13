@@ -12,17 +12,21 @@ const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" 
 export default function InvoiceForm({
   customers,
   defaultCustomer,
+  defaultLine,
 }: {
   customers: { id: string; label: string }[];
   defaultCustomer?: string;
+  defaultLine?: { description: string; amount: string };
 }) {
   const [state, action, pending] = useActionState(createInvoice, {} as FormState);
   // Controlled, because React resets uncontrolled fields after every submit and
   // the details would be lost when Stripe rejects something.
   const [customer, setCustomer] = useState(defaultCustomer ?? "");
   const [days, setDays] = useState("14");
-  const [description, setDescription] = useState("");
-  const [lines, setLines] = useState<Line[]>([{ key: 0, description: "", amount: "", quantity: "1" }]);
+  const [description, setDescription] = useState(defaultLine?.description ?? "");
+  const [lines, setLines] = useState<Line[]>([
+    { key: 0, description: defaultLine?.description ?? "", amount: defaultLine?.amount ?? "", quantity: "1" },
+  ]);
 
   const total = lines.reduce((sum, l) => {
     const amount = Number(l.amount.replace(/[£,\s]/g, ""));

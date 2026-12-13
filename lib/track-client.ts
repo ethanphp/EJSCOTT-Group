@@ -7,7 +7,8 @@ export type ClientEvent =
   | "form_step_3"
   | "call_tap"
   | "whatsapp_tap"
-  | "email_tap";
+  | "email_tap"
+  | "book_tap";
 
 export function trackEvent(event: ClientEvent) {
   try {

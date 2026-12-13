@@ -374,7 +374,8 @@ social bios and every print file.
   `lib/industries.ts` → `/websites-for/[industry]`. **Referrals:** `/refer`.
 - **Services:** `lib/services.ts` → `/services` and `/services/[slug]`. Card prices come
   from `plans` via `fromPrice`, so they follow price changes. **Switching an existing
-  site:** `/switch`. **Promises:** `/how-i-work` (`howIWork` in `lib/site.ts`).
+  site:** `/switch`. **Free website check:** `/website-check`, also embedded on
+  `/switch` (`components/WebsiteCheck.tsx`). **Promises:** `/how-i-work` (`howIWork` in `lib/site.ts`).
 - The pricing section's side-by-side table is `comparison` in `lib/site.ts`. Update it
   with `plans`.
 - Personal copy only where it's true: Hitchin (grew up), Stevenage (lives),
@@ -435,10 +436,10 @@ slide-deck styling, no corporate boilerplate.
 2. **Footer copyright is too faint.** Cream at 40% on ink is 3.7:1. Use at least 60%.
 3. **Unused starter files.** `public/file.svg`, `globe.svg`, `next.svg`,
    `vercel.svg` and `window.svg` are left from the Next.js template.
-4. **No testimonials yet.** Ask DJ Steve Dee and the tutor for quotes.
-5. **Email sending.** The site sends through the ejscott.co.uk mailbox on Krystal
-   over SMTP. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in Vercel.
-   Until then it falls back to Resend's test sender: lead emails reach you, but
-   customers get no confirmation email and no invoice login links.
-6. **Lead storage.** Add Upstash for Redis in Vercel → Storage so every lead is
-   saved and form/tap counts are recorded. Leads and counts are at `/admin/leads`.
+4. **No testimonials yet.** Ask DJ Steve Dee and the tutor for quotes. Add them as
+   won leads by hand in `/admin/leads` with their live date, and the review request
+   goes out automatically.
+5. **Lead automation setup.** Email and lead storage are live. Still to do, all in
+   `LEADS.md`: the Telegram alert bot, `CRON_SECRET`, `PAGESPEED_API_KEY`, the
+   `BOOK_CALL_URL` and `GOOGLE_REVIEW_LINK` links in `lib/site.ts`, and UTM tags on
+   social links.

@@ -1,5 +1,6 @@
 import { after } from "next/server";
-import { cleanFields, clean, contactProblem, isEmail, readJson, sendLead } from "@/lib/leads";
+import { cleanFields, clean, contactProblem, isEmail, readJson, sendLead, splitContact } from "@/lib/leads";
+import { alertLead } from "@/lib/notify";
 import { markLeadEmailed, saveLead } from "@/lib/store";
 import { referral } from "@/lib/site";
 
@@ -48,7 +49,15 @@ export async function POST(req: Request) {
   ];
 
   // Save first, so the referral is kept even if the email doesn't go.
-  const leadId = await saveLead({ kind: "referral", rows, source: "/refer" });
+  // The lead is the business being referred; the referrer is in the rows.
+  const leadId = await saveLead({
+    kind: "referral",
+    rows,
+    source: "/refer",
+    business: fields.business,
+    ...(fields.theirContact && !contactProblem(fields.theirContact) ? splitContact(fields.theirContact) : {}),
+    channel: `Referral from ${fields.name}`,
+  });
 
   const sent = await sendLead({
     heading: "New referral",
@@ -57,7 +66,12 @@ export async function POST(req: Request) {
     replyTo: isEmail(fields.contact) ? fields.contact : undefined,
   });
 
-  if (leadId) after(() => markLeadEmailed(leadId, sent));
+  after(async () => {
+    await Promise.all([
+      leadId ? markLeadEmailed(leadId, sent) : null,
+      alertLead({ heading: `New referral: ${fields.business}`, id: leadId, rows, contact: fields.theirContact || fields.contact }),
+    ]);
+  });
 
   return sent || leadId
     ? Response.json({ success: true })

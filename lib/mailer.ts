@@ -48,14 +48,16 @@ export type Mail = {
   text: string;
   /** Label for error logs. */
   kind: string;
+  /** Extra headers, e.g. List-Unsubscribe on automatic emails. */
+  headers?: Record<string, string>;
 };
 
 /** Sends an email. Returns false if it couldn't be sent. Never throws. */
-export async function sendMail({ fromName, to, replyTo, subject, html, text, kind }: Mail) {
+export async function sendMail({ fromName, to, replyTo, subject, html, text, kind, headers }: Mail) {
   const from = `${fromName.replace(/["<>]/g, "")} <${SENDER}>`;
   try {
     if (smtpConfigured) {
-      await smtp().sendMail({ from, to, replyTo, subject, html, text });
+      await smtp().sendMail({ from, to, replyTo, subject, html, text, headers });
       return true;
     }
     const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
@@ -65,6 +67,7 @@ export async function sendMail({ fromName, to, replyTo, subject, html, text, kin
       subject,
       html,
       text,
+      headers,
     });
     if (error) {
       console.error(`Resend error (${kind})`, error);

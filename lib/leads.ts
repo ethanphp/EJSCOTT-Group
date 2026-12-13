@@ -1,10 +1,13 @@
 import { canEmailCustomers, sendMail } from "@/lib/mailer";
-import { PHONE_DISPLAY, WHATSAPP } from "@/lib/site";
+import { BOOK_CALL_URL, PHONE_DISPLAY, WHATSAPP } from "@/lib/site";
+import { channelOf, type Attribution } from "@/lib/attribution";
+import { isEmail } from "@/lib/contact-check";
 
 export { contactProblem, isEmail } from "@/lib/contact-check";
 
 // Where lead emails go. Set CONTACT_TO_EMAIL in the hosting environment to change it.
-const TO = process.env.CONTACT_TO_EMAIL ?? "ethan@ejscott.co.uk";
+export const LEADS_TO = process.env.CONTACT_TO_EMAIL ?? "ethan@ejscott.co.uk";
+const TO = LEADS_TO;
 
 export function clean(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -17,13 +20,33 @@ export function cleanFields<K extends string>(body: Record<string, unknown>, lim
   ) as Record<K, string>;
 }
 
-function escapeHtml(value: string) {
+export function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/** The visit's first touch sent with a form, cleaned, as a channel name and landing page. */
+export function readAttribution(value: unknown): { channel: string; landing: string } {
+  const a = value && typeof value === "object" ? (value as Record<string, unknown>) : null;
+  if (!a) return { channel: "Unknown", landing: "" };
+  const attribution: Attribution = {
+    landing: clean(a.landing, 100),
+    referrer: clean(a.referrer, 200),
+    utmSource: clean(a.utmSource, 60),
+    utmMedium: clean(a.utmMedium, 60),
+    utmCampaign: clean(a.utmCampaign, 60),
+  };
+  const landing = /^\/[\w\-/]*$/.test(attribution.landing) ? attribution.landing : "";
+  return { channel: channelOf(attribution), landing };
+}
+
+/** Splits an "email or phone" answer into the matching field. */
+export function splitContact(contact: string) {
+  return isEmail(contact) ? { email: contact } : { phone: contact };
 }
 
 export async function readJson(req: Request): Promise<Record<string, unknown> | null> {
@@ -86,6 +109,7 @@ export async function sendConfirmation({
     "",
     "I reply to every enquiry the same working day. I'll be in touch to talk through what you need and give you a clear price.",
     ...(offerNote ? ["", offerNote] : []),
+    ...(BOOK_CALL_URL ? ["", `Want to talk it through? Pick a time for a free 15-minute call: ${BOOK_CALL_URL}`] : []),
     "",
     `If you'd rather chat sooner, call me on ${PHONE_DISPLAY} or message me on WhatsApp: ${WHATSAPP}`,
     "",
@@ -99,6 +123,14 @@ export async function sendConfirmation({
       <p>Thanks for getting in touch about ${escapeHtml(business)}. Your message has come straight to me.</p>
       <p>I reply to every enquiry the same working day. I'll be in touch to talk through what you need and give you a clear price.</p>
       ${offerNote ? `<p>${escapeHtml(offerNote)}</p>` : ""}
+      ${
+        BOOK_CALL_URL
+          ? `<p style="margin:28px 0 12px">Want to talk it through? Pick a time that suits you for a free 15-minute call.</p>
+      <p style="margin:0 0 20px">
+        <a href="${BOOK_CALL_URL}" style="background:#3d63ff;color:#ffffff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid #0e1210;display:inline-block">Book a call</a>
+      </p>`
+          : ""
+      }
       <p style="margin:28px 0">
         <a href="${WHATSAPP}" style="background:#5ee392;color:#0e1210;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid #0e1210;display:inline-block">Message me on WhatsApp</a>
       </p>

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 // Signed tokens: base64url(JSON payload) + "." + HMAC-SHA256. Each token names
 // its `kind`, so a login link can never be used as a session and vice versa.
 
-type Kind = "login" | "customer" | "admin";
+type Kind = "login" | "customer" | "admin" | "optout";
 type Payload = { kind: Kind; exp: number } & Record<string, unknown>;
 
 const CUSTOMER_COOKIE = "ejs_account";

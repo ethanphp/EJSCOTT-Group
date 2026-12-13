@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, CalendarCheck, Check } from "@phosphor-icons/react/dist/ssr";
 import { CHOOSE_NEED_EVENT } from "@/components/Pricing";
-import { PHONE_DISPLAY, REPLY_PROMISE, WHATSAPP, needs } from "@/lib/site";
+import { BOOK_CALL_URL, PHONE_DISPLAY, REPLY_PROMISE, WHATSAPP, needs } from "@/lib/site";
+import { readAttribution } from "@/lib/attribution";
 import { contactProblem, emailTypoFix } from "@/lib/contact-check";
 import { trackEvent } from "@/lib/track-client";
 
@@ -130,7 +131,7 @@ export default function ContactForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source }),
+        body: JSON.stringify({ ...form, source, attribution: readAttribution() }),
       });
 
       if (res.ok) {
@@ -157,13 +158,39 @@ export default function ContactForm({
         <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight">
           Thanks{sentName ? `, ${sentName}` : ""}. Message received.
         </h3>
-        <p className="mt-3 text-ink/70">
-          {REPLY_PROMISE} Want a quicker chat?{" "}
-          <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold text-blue hover:underline">
-            Message us on WhatsApp
-          </a>
-          .
-        </p>
+        {BOOK_CALL_URL ? (
+          <>
+            <p className="mt-3 text-ink/70">
+              {REPLY_PROMISE} Or skip the wait and pick a time for a free 15-minute call.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a
+                href={BOOK_CALL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="sticker-sm inline-flex items-center justify-center gap-2 rounded-full bg-blue px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none"
+              >
+                <CalendarCheck weight="bold" /> Book a call
+              </a>
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noreferrer"
+                className="sticker-sm inline-flex items-center justify-center gap-2 rounded-full bg-green px-6 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none"
+              >
+                Message on WhatsApp
+              </a>
+            </div>
+          </>
+        ) : (
+          <p className="mt-3 text-ink/70">
+            {REPLY_PROMISE} Want a quicker chat?{" "}
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="font-semibold text-blue hover:underline">
+              Message us on WhatsApp
+            </a>
+            .
+          </p>
+        )}
       </div>
     );
   }

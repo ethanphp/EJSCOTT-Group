@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
+import AttributionCapture from "@/components/AttributionCapture";
 import ContactTapTracker from "@/components/ContactTapTracker";
 import { SITE_URL, ogImage } from "@/lib/site";
 
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#fbfaf6] text-[#0e1210]">
         {children}
         <ContactTapTracker />
+        <AttributionCapture />
         {/* Cloudflare Web Analytics */}
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"

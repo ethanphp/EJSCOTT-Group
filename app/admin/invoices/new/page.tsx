@@ -8,10 +8,11 @@ import InvoiceForm from "./InvoiceForm";
 export default async function NewInvoicePage({
   searchParams,
 }: {
-  searchParams: Promise<{ customer?: string }>;
+  searchParams: Promise<{ customer?: string; line?: string; amount?: string }>;
 }) {
   await requireAdmin();
-  const { customer } = await searchParams;
+  // A lead made into a customer arrives with its deposit line filled in.
+  const { customer, line, amount } = await searchParams;
   const { data } = await stripe().customers.list({ limit: 100 });
   const customers = data
     .map((c) => ({ id: c.id, label: [c.name, c.email].filter(Boolean).join(" · ") || c.id }))
@@ -31,7 +32,11 @@ export default async function NewInvoicePage({
           </p>
         </Card>
       ) : (
-        <InvoiceForm customers={customers} defaultCustomer={customer} />
+        <InvoiceForm
+          customers={customers}
+          defaultCustomer={customer}
+          defaultLine={line ? { description: line.slice(0, 250), amount: (amount ?? "").slice(0, 12) } : undefined}
+        />
       )}
     </AdminShell>
   );

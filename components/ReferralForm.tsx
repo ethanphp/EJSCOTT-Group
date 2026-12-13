@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 import { inputClass } from "@/components/ContactForm";
 import { PHONE_DISPLAY } from "@/lib/site";
+import { readAttribution } from "@/lib/attribution";
 
 const emptyForm = {
   name: "",
@@ -36,7 +37,7 @@ export default function ReferralForm() {
       const res = await fetch("/api/referral", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, attribution: readAttribution() }),
       });
 
       if (res.ok) {

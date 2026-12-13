@@ -8,7 +8,7 @@ import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
 import { PHONE_DISPLAY, SITE_URL, company, ogImage } from "@/lib/site";
 
 // Update this whenever the policy's wording changes.
-const LAST_UPDATED = "20 November 2026";
+const LAST_UPDATED = "13 December 2026";
 
 const title = "Privacy Policy";
 const description = `How ${company.legalName} collects, uses and looks after your personal details when you use this website or work with us.`;
@@ -106,6 +106,16 @@ export default function PrivacyPage() {
                 they&apos;re happy for us to get in touch.
               </li>
               <li>
+                <strong className="text-ink">When you use the free website check:</strong> the
+                web address you enter. If you ask for the report by email, your name, business
+                and email address too.
+              </li>
+              <li>
+                <strong className="text-ink">Where you found us:</strong> when you send a form,
+                it includes the first page you opened on this site and the website or campaign
+                link that sent you there (for example a Google search or an Instagram post).
+              </li>
+              <li>
                 <strong className="text-ink">When you call, text, email or WhatsApp us:</strong>{" "}
                 your number or email address and whatever you send us.
               </li>
@@ -155,7 +165,11 @@ export default function PrivacyPage() {
             <p>We use a small number of trusted services to run the business. They only handle your details on our instructions:</p>
             <ul>
               <li><strong className="text-ink">Vercel</strong>, which keeps this website online.</li>
-              <li><strong className="text-ink">Resend</strong>, which delivers form enquiries to our inbox.</li>
+              <li><strong className="text-ink">Krystal</strong>, our email provider, which sends and delivers our emails (with <strong className="text-ink">Resend</strong> as a backup).</li>
+              <li><strong className="text-ink">Upstash</strong>, which stores enquiries so none go missing.</li>
+              <li><strong className="text-ink">Google</strong>, whose PageSpeed Insights tool tests the web address you enter in the website check.</li>
+              <li><strong className="text-ink">Stripe</strong>, which handles client invoices and card payments.</li>
+              <li>If you book a call with us, the booking service shows its own privacy policy when you book.</li>
               <li><strong className="text-ink">Cloudflare</strong>, for anonymous visit statistics.</li>
               <li>Our email, phone and WhatsApp providers, when you contact us that way.</li>
               <li>Our accountant, and payment and banking providers, for client invoices and records.</li>
@@ -189,6 +203,12 @@ export default function PrivacyPage() {
               from Cloudflare Web Analytics, which doesn&apos;t use cookies, doesn&apos;t
               track you across other websites and doesn&apos;t identify individual visitors.
               That&apos;s why you won&apos;t see a cookie banner.
+            </p>
+            <p>
+              To tell which adverts and posts bring enquiries, the site notes the first page you
+              opened and the site that sent you, in your browser&apos;s session storage. It holds
+              no identifier, is deleted when you close the tab, and only reaches us if you send
+              a form.
             </p>
           </Section>
 

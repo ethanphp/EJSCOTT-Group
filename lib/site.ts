@@ -134,6 +134,27 @@ export const comparison: { feature: string; values: (boolean | string)[] }[] = [
 // The Google Business Profile reviews link. Leave empty until there are reviews to show.
 export const GOOGLE_REVIEWS_URL = "";
 
+// The "Ask for reviews" link from the Google Business Profile (Get more reviews → Share
+// review form), e.g. https://g.page/r/XXXX/review. Review request emails use it.
+// While it's empty they ask for a one-line quote by reply instead.
+export const GOOGLE_REVIEW_LINK = "";
+
+// A free Cal.com (or Calendly) link for a 15-minute call. Shown after the contact form
+// is sent and in the confirmation email. Hidden while it's empty.
+export const BOOK_CALL_URL = "";
+
+// Automations that are switched off for now. true = paused; set to false to turn it back on
+// (then redeploy). Pausing keeps all the code and data, it just stops it running.
+export const paused = {
+  // Telegram message to your phone for each new lead, and the 3pm "still waiting" nudge.
+  phoneAlerts: true,
+  // The Vercel Cron jobs (8am summary and offer reminders, 3pm nudge). Also blocks sending
+  // offer reminders by hand, since the privacy policy says we don't send follow-ups.
+  dailyJobs: true,
+  // Review request 14 days after a client's site goes live, referral ask after 60.
+  clientEmails: true,
+};
+
 // The /how-we-work page.
 export const howWeWork = [
   { title: "You'll always deal with Ethan", copy: "From the first call to the hundredth small change, you talk to the person doing the work." },
